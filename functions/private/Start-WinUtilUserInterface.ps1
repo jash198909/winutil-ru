@@ -483,7 +483,7 @@ $(Get-WinUtilLocalizedString "Author")   : <a href="https://github.com/ChrisTitu
 $(Get-WinUtilLocalizedString "UI")       : <a href="https://github.com/MyDrift-user">@MyDrift-user</a>, <a href="https://github.com/Marterich">@Marterich</a>
 $(Get-WinUtilLocalizedString "Runspace") : <a href="https://github.com/DeveloperDurp">@DeveloperDurp</a>, <a href="https://github.com/Marterich">@Marterich</a>
 $(Get-WinUtilLocalizedString "GitHub")   : <a href="https://github.com/ChrisTitusTech/winutil">ChrisTitusTech/winutil</a>
-$(Get-WinUtilLocalizedString "Version")  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sync.version)">$($sync.version)</a>
+$(Get-WinUtilLocalizedString "Version")  : <a href="https://github.com/jash198909/winutil-ru/releases/tag/$($sync.version)">$($sync.version)</a>
 
 $(Get-WinUtilLocalizedString 'Russian localization: <a href="https://github.com/jash198909/winutil-ru">jash198909/winutil-ru</a> (unofficial fork of Chris Titus Tech WinUtil)')
 "@

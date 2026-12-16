@@ -23,7 +23,30 @@
 
 Требуется Windows 10/11 и Windows PowerShell 5.1+ (или PowerShell 7+). WinUtil выполняет системные изменения, поэтому запускать его нужно **от имени администратора**.
 
-Собранный скрипт `winutil.ps1` не хранится в репозитории (он генерируется из исходников). Соберите его один раз:
+### Готовый файл из релиза
+
+Самый простой способ на другом ПК — скачать собранный `winutil.ps1` из последнего релиза:
+
+**<https://github.com/jash198909/winutil-ru/releases/latest/download/winutil.ps1>**
+
+Откройте PowerShell **от имени администратора** и выполните:
+
+```powershell
+cd $env:USERPROFILE\Downloads
+powershell -NoProfile -ExecutionPolicy Bypass -File .\winutil.ps1
+```
+
+Либо запустите одной командой в PowerShell (при необходимости WinUtil сам запросит права администратора):
+
+```powershell
+irm https://github.com/jash198909/winutil-ru/releases/latest/download/winutil.ps1 | iex
+```
+
+Если файл скачан из интернета и Windows его блокирует, перед запуском выполните `Unblock-File .\winutil.ps1`.
+
+### Сборка из исходников
+
+Собранный скрипт `winutil.ps1` не хранится в git-репозитории (он генерируется из исходников). Соберите его самостоятельно:
 
 ```powershell
 # перейдите в папку с репозиторием, например:
@@ -32,14 +55,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Compile.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\winutil.ps1
 ```
 
-Если политика выполнения разрешает локальные скрипты, достаточно:
+Либо, если политика выполнения разрешает локальные скрипты:
 
 ```powershell
 .\Compile.ps1
 .\winutil.ps1
 ```
 
-После сборки `winutil.ps1` — самодостаточный файл, его можно скопировать в другое место и запускать в PowerShell от имени администратора. При первом запуске WinUtil сам запросит повышение прав через UAC.
+`winutil.ps1` — самодостаточный файл: его можно скопировать на флешку или другой ПК и запускать в PowerShell от имени администратора. При запуске из файла WinUtil сам запросит повышение прав через UAC.
 
 ### Параметры командной строки
 
