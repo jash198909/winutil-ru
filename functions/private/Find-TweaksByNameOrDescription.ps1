@@ -30,7 +30,8 @@ function Find-TweaksByNameOrDescription {
             $cb = $item.Children | Where-Object { $_ -is [Windows.Controls.CheckBox] } | Select-Object -First 1
             if ($cb) { $text = [string]$cb.Content; $tip = [string]$cb.ToolTip }
         }
-        return @{ Text = $text; Tip = $tip.Replace("Preset key: ", "") }
+        $presetKeyLabel = Get-WinUtilLocalizedString "Preset key: {0}" -Arguments ""
+        return @{ Text = $text; Tip = $tip.Replace("Preset key: ", "").Replace($presetKeyLabel, "") }
     }
 
     try {

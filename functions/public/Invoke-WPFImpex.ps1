@@ -140,10 +140,10 @@ function Invoke-WPFImpex {
                         if ($skippedSelections.Count -gt 0) {
                             $skippedDisplay = @($skippedSelections | Select-Object -First 10) -join ", "
                             if ($skippedSelections.Count -gt 10) {
-                                $skippedDisplay += "`n...and $($skippedSelections.Count - 10) more. See the WinUtil log for details."
+                                $skippedDisplay += Get-WinUtilLocalizedString "`n...and {0} more. See the WinUtil log for details." -Arguments ($skippedSelections.Count - 10)
                             }
                             if ($sync.Form) {
-                                Show-WinUtilMessage -Message "Supported settings were imported. The following retired settings were skipped:`n`n$skippedDisplay" -Title "Legacy Configuration Partially Imported" -Icon "Warning" | Out-Null
+                                Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "Supported settings were imported. The following retired settings were skipped:`n`n{0}" -Arguments $skippedDisplay) -Title "Legacy Configuration Partially Imported" -Icon "Warning" | Out-Null
                             }
                         }
                     } else {

@@ -1,6 +1,7 @@
 BeforeAll {
     Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
     $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+    . (Join-Path $repoRoot "functions/private/WinUtilLocalization.ps1")
     foreach ($file in @(
         "functions/private/Initialize-InstallAppEntries.ps1",
         "functions/private/Get-WinUtilAppIcon.ps1",

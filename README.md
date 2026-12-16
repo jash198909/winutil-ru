@@ -1,91 +1,98 @@
-# Chris Titus Tech's Windows Utility
+# WinUtil RU — русская локализация WinUtil
 
-[![Version](https://img.shields.io/github/v/release/ChrisTitusTech/winutil?color=%230567ff&label=Latest%20Release&style=for-the-badge)](https://github.com/ChrisTitusTech/winutil/releases/latest)
-![Downloads](https://img.shields.io/github/downloads/ChrisTitusTech/winutil/winutil.ps1?label=Total%20Downloads&style=for-the-badge)
-[![Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/RUbZUZyByQ?theme=default-inverted&style=for-the-badge)](https://discord.gg/RUbZUZyByQ)
+**Неофициальная русская сборка (форк) [Chris Titus Tech's WinUtil](https://github.com/ChrisTitusTech/winutil).**
+Проект не связан с Chris Titus Tech и не публикуется от его имени. Вся заслуга за оригинальную программу принадлежит Chris Titus Tech и участникам проекта WinUtil.
 
-A curated compilation of Windows system tasks to streamline **installs**, debloat with **tweaks**, troubleshoot with **config**, and configure **Windows updates**. Run it fresh on every new Windows install.
-
-![Title Screen](docs/src/assets/branding/title-screen.png)
-
+Оригинальный репозиторий: <https://github.com/ChrisTitusTech/winutil>
+Исходная лицензия: MIT, Copyright (c) 2022 CT Tech Group LLC (файл [LICENSE](LICENSE) сохранён без изменений).
 
 ---
 
-## Quick Start
+## Возможности
 
-> **WinUtil must be run as Administrator** because it performs system-wide changes.
+- Полная русская локализация интерфейса: вкладки, подписи, подсказки, описания приложений, твиков, компонентов Windows и пакетов AppX, диалоги, статусы выполнения и очередь задач.
+- **Переключатель языка (Русский / English)** в меню настроек (значок шестерёнки). По умолчанию используется русский. Выбор сохраняется в реестре и применяется после перезапуска WinUtil; при запуске из файла программа предлагает перезапуститься автоматически.
+- **Увеличенный диапазон масштаба шрифта**: от 75% до 250% с шагом 5%. Масштаб меняется ползунком в меню рядом с шестерёнкой, сочетаниями `Ctrl +` / `Ctrl -` или `Ctrl + колесо мыши`. Выбранный масштаб сохраняется между запусками, поэтому на 2K-мониторах интерфейс не приходится настраивать заново при каждом старте.
+- Функциональность оригинального WinUtil сохранена: установка и удаление программ (WinGet / Chocolatey), твики, компоненты Windows и AppX, исправления, обновления, работа с ISO Windows 11, пресеты и экспорт/импорт конфигураций, headless-режим (`-Preset`, `-Config`).
 
-Open PowerShell or Terminal as admin, then run:
-
-**Stable Branch (recommended)**
-```ps1
-irm https://christitus.com/win | iex
-```
-
-**Development Branch**
-```ps1
-irm https://christitus.com/windev | iex
-```
-
-### How to open an admin terminal
-
-- **Start menu:** Right-click Start → *Windows PowerShell (Admin)* or *Terminal (Admin)*
-- **Search:** Press the `Windows key`, and type `PowerShell` or `Terminal`, then `Ctrl + Shift + Enter`
+Служебные журналы и часть консольного вывода остаются на английском языке для однозначной диагностики.
 
 ---
 
-## Automation / Presets
+## Запуск
 
-Apply a predefined configuration without manual selection:
+Требуется Windows 10/11 и Windows PowerShell 5.1+ (или PowerShell 7+). WinUtil выполняет системные изменения, поэтому запускать его нужно **от имени администратора**.
+
+Собранный скрипт `winutil.ps1` не хранится в репозитории (он генерируется из исходников). Соберите его один раз:
 
 ```powershell
-& ([ScriptBlock]::Create((irm https://christitus.com/win))) -Preset Standard
+# перейдите в папку с репозиторием, например:
+# Set-Location C:\Users\<имя>\winutil-ru
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Compile.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\winutil.ps1
 ```
 
-| Preset | Description |
-|--------|-------------|
-| `Standard` | Balanced defaults for most users |
-| `Minimal` | Minimal changes to suit every user |
-| `Advanced` | Deep tweaks for power users |
+Если политика выполнения разрешает локальные скрипты, достаточно:
 
-To view exactly what each preset does, see:
-https://github.com/ChrisTitusTech/winutil/blob/main/config/preset.json
+```powershell
+.\Compile.ps1
+.\winutil.ps1
+```
 
----
+После сборки `winutil.ps1` — самодостаточный файл, его можно скопировать в другое место и запускать в PowerShell от имени администратора. При первом запуске WinUtil сам запросит повышение прав через UAC.
 
-## Build & Develop
+### Параметры командной строки
 
-See https://github.com/ChrisTitusTech/winutil/blob/main/.github/CONTRIBUTING.md
+```powershell
+.\winutil.ps1 -Preset Standard
+.\winutil.ps1 -Config .\my-config.json
+.\winutil.ps1 -Offline
+```
 
----
-
-## Resources
-
-- [Official Documentation](https://winutil.christitus.com/)
-- [YouTube Tutorial](https://www.youtube.com/watch?v=6UQZ5oQg8XA)
-- [ChrisTitus.com Article](https://christitus.com/windows-tool/)
-- [Known Issues](https://winutil.christitus.com/knownissues/)
-- [Report an Issue](https://github.com/ChrisTitusTech/winutil/issues)
+Параметры работают так же, как в оригинальном WinUtil.
 
 ---
 
-## Support
+## Язык и масштаб шрифта
 
-- Leave a ⭐ to show support! 😊
-- Faster Dotnet Implementation for sale here: https://www.cttstore.com/windows-toolbox
+Настройки хранятся в реестре текущего пользователя:
 
-## Sponsors
+`HKCU:\Software\WinUtil\Preferences`
 
-These are the sponsors that help keep this project alive with monthly contributions.
+| Параметр | Значение |
+|---|---|
+| `Language` | `ru` (по умолчанию) или `en` |
+| `FontScaleFactor` | масштаб шрифта от `0.75` до `2.5` (например `1.5` = 150%) |
 
-<!-- sponsors --><a href="https://github.com/ysaito8015"><img src="https:&#x2F;&#x2F;github.com&#x2F;ysaito8015.png" width="60px" alt="User avatar: Yusuke Saito" /></a><a href="https://github.com/jdiegmueller"><img src="https:&#x2F;&#x2F;github.com&#x2F;jdiegmueller.png" width="60px" alt="User avatar: Jason A. Diegmueller" /></a><a href="https://github.com/robertsandrock"><img src="https:&#x2F;&#x2F;github.com&#x2F;robertsandrock.png" width="60px" alt="User avatar: RMS" /></a><a href="https://github.com/paulsheets"><img src="https:&#x2F;&#x2F;github.com&#x2F;paulsheets.png" width="60px" alt="User avatar: Paul" /></a><a href="https://github.com/djones369"><img src="https:&#x2F;&#x2F;github.com&#x2F;djones369.png" width="60px" alt="User avatar: Dave J  (WhamGeek)" /></a><a href="https://github.com/anthonymendez"><img src="https:&#x2F;&#x2F;github.com&#x2F;anthonymendez.png" width="60px" alt="User avatar: Anthony Mendez" /></a><a href="https://github.com/FatBastard0"><img src="https:&#x2F;&#x2F;github.com&#x2F;FatBastard0.png" width="60px" alt="User avatar: " /></a><a href="https://github.com/DursleyGuy"><img src="https:&#x2F;&#x2F;github.com&#x2F;DursleyGuy.png" width="60px" alt="User avatar: DursleyGuy" /></a><a href="https://github.com/DwayneTheRockLobster1"><img src="https:&#x2F;&#x2F;github.com&#x2F;DwayneTheRockLobster1.png" width="60px" alt="User avatar: " /></a><a href="https://github.com/KieraKujisawa"><img src="https:&#x2F;&#x2F;github.com&#x2F;KieraKujisawa.png" width="60px" alt="User avatar: Kiera Meredith" /></a><a href="https://github.com/seanh1995"><img src="https:&#x2F;&#x2F;github.com&#x2F;seanh1995.png" width="60px" alt="User avatar: Sean (ANGRYxScotsman)" /></a><a href="https://github.com/josencarnacao"><img src="https:&#x2F;&#x2F;github.com&#x2F;josencarnacao.png" width="60px" alt="User avatar: José Encarnação" /></a><a href="https://github.com/sqlinjected"><img src="https:&#x2F;&#x2F;github.com&#x2F;sqlinjected.png" width="60px" alt="User avatar: sql" /></a><!-- sponsors -->
+Сбросить настройки к значениям по умолчанию можно, удалив эти параметры или весь ключ `HKCU:\Software\WinUtil\Preferences`.
 
-*<sub>Sponsors with a recurring subscription also get access to the .NET alternative.</sub>
+Язык переключается в меню настроек: **Русский** / **English**. Изменение языка вступает в силу после перезапуска WinUtil; если есть активные или поставленные в очередь операции, сначала нужно дождаться их завершения.
 
 ---
 
-## Contributors
+## Разработка
 
-[![Contributors](https://contrib.rocks/image?repo=ChrisTitusTech/winutil)](https://github.com/ChrisTitusTech/winutil/graphs/contributors)
+Исходники оригинала остаются в `config/*.json` и `xaml/inputXML.xaml` и используются как английская база. Русская локализация лежит в `localization/ru/`:
 
-Thanks to everyone who has contributed time and effort to this project. Keep rocking 🍻
+- `applications.json`, `appnavigation.json`, `appx.json`, `feature.json`, `tweaks.json` — переведённые конфигурации (ключи, ссылки и скрипты не изменены);
+- `inputXML.xaml` — переведённый интерфейс;
+- `strings.json` — словарь динамических строк: ключом является английский текст, значением — русский перевод с поддержкой шаблонов `{0}`, `{1}`, ....
+
+`Compile.ps1` читает все файлы как UTF-8, встраивает английскую и русскую версии в единый `winutil.ps1` (UTF-8 с BOM, чтобы Windows PowerShell 5.1 корректно читал кириллицу) и не требует правок сгенерированного файла. Не редактируйте `winutil.ps1` вручную — меняйте исходники и пересобирайте его.
+
+Тесты:
+
+```powershell
+Invoke-Pester -Path .\pester
+```
+
+Для запуска тестов нужен Pester 5+ (в Windows 10/11 встроен только Pester 3.4, поэтому может потребоваться установка актуальной версии Pester).
+
+---
+
+## Благодарности и лицензия
+
+- [Chris Titus Tech](https://github.com/ChrisTitusTech) — автор оригинального WinUtil.
+- [MyDrift-user](https://github.com/MyDrift-user), [Marterich](https://github.com/Marterich), [DeveloperDurp](https://github.com/DeveloperDurp) и другие участники — интерфейс и движок WinUtil.
+
+Проект распространяется по лицензии MIT. Файл [LICENSE](LICENSE) сохранён из оригинального репозитория без изменений.

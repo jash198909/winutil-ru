@@ -1290,15 +1290,15 @@
                                            VerticalAlignment="Center"
                                            Margin="0,0,10,0"/>
                                 <Slider Name="FontScalingSlider"
-                                        Minimum="0.75" Maximum="2.0"
+                                        Minimum="0.75" Maximum="2.5"
                                         Value="1.0"
-                                        TickFrequency="0.25"
+                                        TickFrequency="0.05"
                                         TickPlacement="BottomRight"
                                         IsSnapToTickEnabled="True"
                                         IsMoveToPointEnabled="True"
-                                        SmallChange="0.25"
+                                        SmallChange="0.05"
                                         LargeChange="0.25"
-                                        Width="120"
+                                        Width="220"
                                         VerticalAlignment="Center"
                                         AutomationProperties.Name="Font Scaling"/>
                                 <TextBlock Text="Large"
@@ -1368,6 +1368,17 @@
                             <MenuItem FontSize="{DynamicResource ButtonFontSize}" Header="About" Name="AboutMenuItem" Foreground="{DynamicResource MainForegroundColor}"/>
                             <MenuItem FontSize="{DynamicResource ButtonFontSize}" Header="Documentation" Name="DocumentationMenuItem" Foreground="{DynamicResource MainForegroundColor}"/>
                             <MenuItem FontSize="{DynamicResource ButtonFontSize}" Header="Sponsors" Name="SponsorMenuItem" Foreground="{DynamicResource MainForegroundColor}"/>
+                            <Separator/>
+                            <MenuItem FontSize="{DynamicResource ButtonFontSize}" Header="Русский" Name="LanguageRuMenuItem" IsCheckable="True" Foreground="{DynamicResource MainForegroundColor}">
+                                <MenuItem.ToolTip>
+                                    <ToolTip Content="Switch interface to Russian (restart required)"/>
+                                </MenuItem.ToolTip>
+                            </MenuItem>
+                            <MenuItem FontSize="{DynamicResource ButtonFontSize}" Header="English" Name="LanguageEnMenuItem" IsCheckable="True" Foreground="{DynamicResource MainForegroundColor}">
+                                <MenuItem.ToolTip>
+                                    <ToolTip Content="Switch interface to English (restart required)"/>
+                                </MenuItem.ToolTip>
+                            </MenuItem>
                         </StackPanel>
                     </Border>
                 </Popup>

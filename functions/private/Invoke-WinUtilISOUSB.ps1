@@ -5,7 +5,7 @@ function Invoke-WinUtilISORefreshUSBDrives {
     $combo.Items.Clear()
 
     if ($removable.Count -eq 0) {
-        $combo.Items.Add("No USB drives detected.")
+        $combo.Items.Add((Get-WinUtilLocalizedString "No USB drives detected."))
         $combo.SelectedIndex = 0
         $sync["Win11ISOUSBDisks"] = @()
         Write-WinUtilISOLog "No USB drives detected."
@@ -17,7 +17,7 @@ function Invoke-WinUtilISORefreshUSBDrives {
         $combo.Items.Add("Disk $($disk.Number): $($disk.FriendlyName)  [$sizeGB GB] - $($disk.PartitionStyle)")
     }
     $combo.SelectedIndex = 0
-    Write-WinUtilISOLog "Found $($removable.Count) USB drive(s)."
+    Write-WinUtilISOLog (Get-WinUtilLocalizedString "Found {0} USB drive(s)." -Arguments $removable.Count)
     $sync["Win11ISOUSBDisks"] = $removable
 }
 
@@ -48,7 +48,7 @@ function Invoke-WinUtilISOWriteUSB {
         $esdSizeBytes = (Get-Item $installEsd).Length
         if ($esdSizeBytes -ge 4GB) {
             $esdSizeMB = [math]::Ceiling($esdSizeBytes / 1MB)
-            Show-WinUtilMessage -Message "This ISO uses an install.esd file that is $esdSizeMB MB. WinUtil's FAT32 USB format cannot store files larger than 4 GB.`n`nExport an ISO instead or use media with install.wim." -Title "USB Creation Not Supported" -Button "OK" -Icon "Warning" | Out-Null
+            Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "This ISO uses an install.esd file that is {0} MB. WinUtil's FAT32 USB format cannot store files larger than 4 GB.`n`nExport an ISO instead or use media with install.wim." -Arguments $esdSizeMB) -Title "USB Creation Not Supported" -Button "OK" -Icon "Warning" | Out-Null
             return
         }
     }
@@ -74,7 +74,7 @@ function Invoke-WinUtilISOWriteUSB {
     $diskNum = $targetDisk.Number
     $sizeGB  = [math]::Round($targetDisk.Size / 1GB, 1)
 
-    $confirm = Show-WinUtilMessage -Message "ALL data on Disk $diskNum ($($targetDisk.FriendlyName), $sizeGB GB) will be PERMANENTLY ERASED.`n`nAre you sure you want to continue?" -Title "Confirm USB Erase" -Button "YesNo" -Icon "Warning"
+    $confirm = Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "ALL data on Disk {0} ({1}, {2} GB) will be PERMANENTLY ERASED.`n`nAre you sure you want to continue?" -Arguments $diskNum, $targetDisk.FriendlyName, $sizeGB) -Title "Confirm USB Erase" -Button "YesNo" -Icon "Warning"
     if ($confirm -ne "Yes") {
         Write-WinUtilISOLog "USB write cancelled by user."
         return
@@ -90,19 +90,19 @@ function Invoke-WinUtilISOWriteUSB {
         Set-WinUtilISOStep -Step "Working" -Label "Writing the USB drive"
 
         try {
-            Write-WinUtilISOLog "Starting USB write to Disk $DiskNumber..."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Starting USB write to Disk {0}..." -Arguments $DiskNumber)
             Step-WinUtilJob -Status "Formatting USB drive..." -Percent 10
 
             # Phase 1: Clean disk via diskpart (retry once if the drive is not yet ready)
             $dpFile1 = Join-Path $env:TEMP "winutil_diskpart_$(Get-Random).txt"
             "select disk $DiskNumber`nclean`nexit" | Set-Content -Path $dpFile1 -Encoding ASCII
-            Write-WinUtilISOLog "Running diskpart clean on Disk $DiskNumber..."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Running diskpart clean on Disk {0}..." -Arguments $DiskNumber)
             $dpCleanOut = diskpart /s $dpFile1
             $dpCleanOut | Where-Object { $_ -match '\S' } | ForEach-Object { Write-WinUtilISOLog "  diskpart: $_" }
             Remove-Item $dpFile1 -Force
 
             if (($dpCleanOut -join ' ') -match 'device is not ready') {
-                Write-WinUtilISOLog "Disk $DiskNumber was not ready; waiting 5 seconds and retrying clean..."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Disk {0} was not ready; waiting 5 seconds and retrying clean..." -Arguments $DiskNumber)
                 Start-Sleep -Seconds 5
                 Update-Disk -Number $DiskNumber
                 $dpFile1b = Join-Path $env:TEMP "winutil_diskpart_$(Get-Random).txt"
@@ -117,10 +117,10 @@ function Invoke-WinUtilISOWriteUSB {
             $diskObj = Get-Disk -Number $DiskNumber
             if ($diskObj.PartitionStyle -eq 'RAW') {
                 Initialize-Disk -Number $DiskNumber -PartitionStyle GPT
-                Write-WinUtilISOLog "Disk $DiskNumber initialized as GPT."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Disk {0} initialized as GPT." -Arguments $DiskNumber)
             } else {
                 Set-Disk -Number $DiskNumber -PartitionStyle GPT
-                Write-WinUtilISOLog "Disk $DiskNumber converted to GPT (was $($diskObj.PartitionStyle))."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Disk {0} converted to GPT (was {1})." -Arguments $DiskNumber, $diskObj.PartitionStyle)
             }
 
             # Phase 3: Create FAT32 partition via diskpart, then format with Format-Volume
@@ -132,7 +132,7 @@ function Invoke-WinUtilISOWriteUSB {
             $createPartitionCommand = "create partition primary"
             if ($diskSizeMB -gt $maxFat32PartitionMB) {
                 $createPartitionCommand = "create partition primary size=$maxFat32PartitionMB"
-                Write-WinUtilISOLog "Disk $DiskNumber is $diskSizeMB MB; creating FAT32 partition capped at $maxFat32PartitionMB MB (32 GB)."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Disk {0} is {1} MB; creating FAT32 partition capped at {2} MB (32 GB)." -Arguments $DiskNumber, $diskSizeMB, $maxFat32PartitionMB)
             }
 
             @(
@@ -140,7 +140,7 @@ function Invoke-WinUtilISOWriteUSB {
                 $createPartitionCommand
                 "exit"
             ) | Set-Content -Path $dpFile2 -Encoding ASCII
-            Write-WinUtilISOLog "Creating partitions on Disk $DiskNumber..."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Creating partitions on Disk {0}..." -Arguments $DiskNumber)
             diskpart /s $dpFile2 | Where-Object { $_ -match '\S' } | ForEach-Object { Write-WinUtilISOLog "  diskpart: $_" }
             Remove-Item $dpFile2 -Force
 
@@ -149,7 +149,7 @@ function Invoke-WinUtilISOWriteUSB {
             Update-Disk -Number $DiskNumber
 
             $partitions = Get-Partition -DiskNumber $DiskNumber
-            Write-WinUtilISOLog "Partitions on Disk $DiskNumber after creation: $($partitions.Count)"
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Partitions on Disk {0} after creation: {1}" -Arguments $DiskNumber, $partitions.Count)
             foreach ($p in $partitions) {
                 Write-WinUtilISOLog "  Partition $($p.PartitionNumber)  Type=$($p.Type)  Letter=$($p.DriveLetter)  Size=$([math]::Round($p.Size/1MB))MB"
             }
@@ -161,10 +161,10 @@ function Invoke-WinUtilISOWriteUSB {
 
             # Format using Format-Volume (reliable on fresh drives; diskpart format fails
             # with 'no volume selected' when the partition has never been formatted before)
-            Write-WinUtilISOLog "Formatting Partition $($winpePart.PartitionNumber) as FAT32 (label: $volLabel)..."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Formatting Partition {0} as FAT32 (label: {1})..." -Arguments $winpePart.PartitionNumber, $volLabel)
             Get-Partition -DiskNumber $DiskNumber -PartitionNumber $winpePart.PartitionNumber |
                 Format-Volume -FileSystem FAT32 -NewFileSystemLabel $volLabel -Force -Confirm:$false
-            Write-WinUtilISOLog "Partition $($winpePart.PartitionNumber) formatted as FAT32."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Partition {0} formatted as FAT32." -Arguments $winpePart.PartitionNumber)
 
             Step-WinUtilJob -Status "Assigning drive letters..." -Percent 30
             Start-Sleep -Seconds 2
@@ -174,18 +174,18 @@ function Invoke-WinUtilISOWriteUSB {
             $usbLetter = Get-WinUtilFreeDriveLetter
             if (-not $usbLetter) { throw "No free drive letters (D-Z) available to assign to the USB data partition." }
             Set-Partition -DiskNumber $DiskNumber -PartitionNumber $winpePart.PartitionNumber -NewDriveLetter $usbLetter
-            Write-WinUtilISOLog "Assigned drive letter $usbLetter to WINPE partition (Partition $($winpePart.PartitionNumber))."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Assigned drive letter {0} to WINPE partition (Partition {1})." -Arguments $usbLetter, $winpePart.PartitionNumber)
             Start-Sleep -Seconds 2
 
             $usbDrive = "${usbLetter}:"
             $retries = 0
             while (-not (Test-Path $usbDrive) -and $retries -lt 6) {
                 $retries++
-                Write-WinUtilISOLog "Waiting for $usbDrive to become accessible (attempt $retries/6)..."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Waiting for {0} to become accessible (attempt {1}/6)..." -Arguments $usbDrive, $retries)
                 Start-Sleep -Seconds 2
             }
             if (-not (Test-Path $usbDrive)) { throw "Drive $usbDrive is not accessible after letter assignment." }
-            Write-WinUtilISOLog "USB data partition: $usbDrive"
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "USB data partition: {0}" -Arguments $usbDrive)
 
             $contentSizeBytes = (Get-ChildItem -LiteralPath $contentsDir -File -Recurse -Force | Measure-Object -Property Length -Sum).Sum
             if (-not $contentSizeBytes) { $contentSizeBytes = 0 }
@@ -197,7 +197,7 @@ function Invoke-WinUtilISOWriteUSB {
             $partitionCapacityGB = [math]::Round($partitionCapacityBytes / 1GB, 2)
             $partitionFreeGB = [math]::Round($partitionFreeBytes / 1GB, 2)
 
-            Write-WinUtilISOLog "Source content size: $contentSizeGB GB. USB partition capacity: $partitionCapacityGB GB, free: $partitionFreeGB GB."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Source content size: {0} GB. USB partition capacity: {1} GB, free: {2} GB." -Arguments $contentSizeGB, $partitionCapacityGB, $partitionFreeGB)
 
             if ($contentSizeBytes -gt $partitionCapacityBytes) {
                 throw "ISO content ($contentSizeGB GB) is larger than the USB partition capacity ($partitionCapacityGB GB). Use a larger USB drive or reduce image size."
@@ -214,7 +214,7 @@ function Invoke-WinUtilISOWriteUSB {
             if (Test-Path $installWim) {
                 $wimSizeMB = [math]::Round((Get-Item $installWim).Length / 1MB)
                 if ($wimSizeMB -gt 3800) {
-                    Write-WinUtilISOLog "install.wim is $wimSizeMB MB - splitting for FAT32 compatibility... This will take several minutes."
+                    Write-WinUtilISOLog (Get-WinUtilLocalizedString "install.wim is {0} MB - splitting for FAT32 compatibility... This will take several minutes." -Arguments $wimSizeMB)
                     Set-ItemProperty -LiteralPath $installWim -Name IsReadOnly -Value $false
                     $splitDest = Join-Path $usbDrive "sources\install.swm"
                     New-Item -ItemType Directory -Path (Split-Path $splitDest) -Force | Out-Null
@@ -237,16 +237,16 @@ function Invoke-WinUtilISOWriteUSB {
             Invoke-WPFUIThread -Parameters @{ DiskNumber = $DiskNumber } -ScriptBlock {
                 param($DiskNumber)
 
-                $sync["WPFWin11ISODoneLabel"].Text = "Disk $DiskNumber is ready to boot from."
+                $sync["WPFWin11ISODoneLabel"].Text = Get-WinUtilLocalizedString "Disk {0} is ready to boot from." -Arguments $DiskNumber
                 $sync["WPFWin11ISODonePanel"].Visibility = "Visible"
             }
             Set-WinUtilISOStep -Step "Output"
             Show-WinUtilMessage -Message "USB drive created successfully!`n`nYou can now boot from this drive to install Windows 11." -Title "USB Ready" -Button "OK" -Icon "Info" | Out-Null
         } catch {
-            Write-WinUtilISOLog -Level "ERROR" -Message "USB write failed: $_"
+            Write-WinUtilISOLog -Level "ERROR" -Message (Get-WinUtilLocalizedString "USB write failed: {0}" -Arguments "$_")
             $_.Exception.Data["WinUtilErrorReported"] = $true
             Set-WinUtilISOStep -Step "Output"
-            Show-WinUtilMessage -Message "USB write failed:`n`n$_" -Title "USB Write Error" -Button "OK" -Icon "Error" | Out-Null
+            Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "USB write failed:`n`n{0}" -Arguments "$_") -Title "USB Write Error" -Button "OK" -Icon "Error" | Out-Null
             throw
         } finally {
             Invoke-WPFUIThread -ScriptBlock {

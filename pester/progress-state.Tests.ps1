@@ -4,6 +4,7 @@
 
 BeforeAll {
     $script:repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+    . (Join-Path $script:repoRoot "functions\private\WinUtilLocalization.ps1")
 
     Add-Type -AssemblyName PresentationFramework
     Add-Type -AssemblyName PresentationCore

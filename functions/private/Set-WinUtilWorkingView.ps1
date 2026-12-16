@@ -26,6 +26,10 @@ function Set-WinUtilWorkingView {
         [string]$Label
     )
 
+    if (-not [string]::IsNullOrEmpty($Label)) {
+        $Label = Get-WinUtilLocalizedString $Label
+    }
+
     Invoke-WPFUIThread -Parameters @{ Area = $Area; Working = $Working; Label = $Label } -ScriptBlock {
         param($Area, $Working, $Label)
 

@@ -464,6 +464,8 @@ Describe "XAML and sync wiring" {
         $dynamicStateNames = @(
             "Form",
             "configs",
+            "configsRu",
+            "Localization",
             "preferences",
             "runspace",
             "Buttons",
@@ -521,6 +523,7 @@ Describe "XAML and sync wiring" {
             "ImportInProgress",
             "ScriptsInstallPrograms",
             "keys",
+            "Contains",
             "ContainsKey",
             "GetEnumerator",
             "Remove",

@@ -20,6 +20,9 @@ function Show-WinUtilMessage {
 
     Write-WinUtilLog -Component "Dialog" -Message "$Title : $($Message -replace '\r?\n', ' ')"
 
+    $displayTitle = Get-WinUtilLocalizedString $Title
+    $displayMessage = Get-WinUtilLocalizedString $Message
+
     if (-not (Test-WinUtilUIAlive)) {
         # Anything with a choice is answered with the one that does not go ahead, so a prompt
         # nobody saw can never stand in for consent
@@ -29,8 +32,8 @@ function Show-WinUtilMessage {
     }
 
     return Invoke-WPFUIThread -PassThru -Parameters @{
-        Message = $Message
-        Title = $Title
+        Message = $displayMessage
+        Title = $displayTitle
         Button = $Button
         Icon = $Icon
     } -ScriptBlock {

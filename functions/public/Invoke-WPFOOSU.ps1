@@ -10,12 +10,12 @@ function Invoke-WPFOOSU {
             param($percent, $totalBytes)
 
             # The server may omit Content-Length, in which case only the percentage is known
-            $progress = if ($totalBytes -gt 0) {
+            $progress = if ([int]$totalBytes -gt 0) {
                 "$percent% of $([math]::Round($totalBytes / 1MB)) MB"
             } else {
                 "$percent%"
             }
-            Step-WinUtilJob -Status "Downloading O&O ShutUp10++ ($progress)" -Percent $percent
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Downloading O&O ShutUp10++ ({0})" -Arguments $progress) -Percent $percent
         }
 
         Step-WinUtilJob -Status "Launching O&O ShutUp10++" -Percent 100

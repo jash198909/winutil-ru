@@ -17,9 +17,11 @@ function Get-WinUtilEntryToolTip {
         [string]$Key
     )
 
+    $presetKeyLabel = Get-WinUtilLocalizedString "Preset key: {0}" -Arguments $Key
+
     if ([string]::IsNullOrWhiteSpace($Description)) {
-        return "Preset key: $Key"
+        return $presetKeyLabel
     }
 
-    return "$Description`n`nPreset key: $Key"
+    return "$Description`n`n$presetKeyLabel"
 }

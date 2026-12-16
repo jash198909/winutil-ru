@@ -191,7 +191,7 @@ function Update-WinUtilJobQueueUI {
         return
     }
 
-    $sync.JobQueueRunning.Text = if ($running) { "Running: $running" } else { "Nothing running" }
+    $sync.JobQueueRunning.Text = if ($running) { Get-WinUtilLocalizedString "Running: {0}" -Arguments (Get-WinUtilJobDisplayName -Name $running) } else { Get-WinUtilLocalizedString "Nothing running" }
     $sync.JobQueueItems.Children.Clear()
 
     for ($index = 0; $index -lt $queued.Count; $index++) {
@@ -202,9 +202,10 @@ function Update-WinUtilJobQueueUI {
         }
 
         # Trimmed with a tooltip because the dropdown has a fixed width
+        $queueItemName = Get-WinUtilJobDisplayName -Name $queued[$index].Name
         $label = New-Object Windows.Controls.TextBlock
-        $label.Text = $queued[$index].Name
-        $label.ToolTip = $queued[$index].Name
+        $label.Text = $queueItemName
+        $label.ToolTip = $queueItemName
         $label.TextTrimming = "CharacterEllipsis"
         $label.VerticalAlignment = "Center"
         $label.Margin = "5,0,5,0"
@@ -214,15 +215,15 @@ function Update-WinUtilJobQueueUI {
 
         $column = 1
         foreach ($action in @(
-            @{ Glyph = 0xE70E; Tip = "Run sooner"; Enabled = $index -gt 0; Click = { Move-WinUtilQueuedJob -Id $this.Tag -Direction Up } },
-            @{ Glyph = 0xE70D; Tip = "Run later"; Enabled = $index -lt ($queued.Count - 1); Click = { Move-WinUtilQueuedJob -Id $this.Tag -Direction Down } },
-            @{ Glyph = 0xE711; Tip = "Cancel"; Enabled = $true; Click = { Remove-WinUtilQueuedJob -Id $this.Tag } }
+            @{ Glyph = 0xE70E; Tip = (Get-WinUtilLocalizedString "Run sooner"); Enabled = $index -gt 0; Click = { Move-WinUtilQueuedJob -Id $this.Tag -Direction Up } },
+            @{ Glyph = 0xE70D; Tip = (Get-WinUtilLocalizedString "Run later"); Enabled = $index -lt ($queued.Count - 1); Click = { Move-WinUtilQueuedJob -Id $this.Tag -Direction Down } },
+            @{ Glyph = 0xE711; Tip = (Get-WinUtilLocalizedString "Cancel"); Enabled = $true; Click = { Remove-WinUtilQueuedJob -Id $this.Tag } }
         )) {
             $button = New-Object Windows.Controls.Button
             $button.FontFamily = "Segoe MDL2 Assets"
             $button.Content = [string][char]$action.Glyph
             $button.ToolTip = $action.Tip
-            [Windows.Automation.AutomationProperties]::SetName($button, "$($action.Tip): $($queued[$index].Name)")
+            [Windows.Automation.AutomationProperties]::SetName($button, "$($action.Tip): $queueItemName")
             $button.Tag = $queued[$index].Id
             $button.IsEnabled = $action.Enabled
             $button.Opacity = if ($action.Enabled) { 1 } else { 0.3 }

@@ -3,6 +3,7 @@
 
 BeforeAll {
     $script:repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+    . (Join-Path $script:repoRoot "functions\private\WinUtilLocalization.ps1")
     . (Join-Path $script:repoRoot "functions\private\Measure-WinUtilStep.ps1")
     . (Join-Path $script:repoRoot "functions\private\Write-WinUtilLog.ps1")
     . (Join-Path $script:repoRoot "functions\private\Write-WinUtilErrorRecord.ps1")

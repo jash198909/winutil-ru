@@ -98,6 +98,9 @@ function Show-CustomDialog {
         [bool]$EnableScroll = $false
     )
 
+    $Title = Get-WinUtilLocalizedString $Title
+    $Message = Get-WinUtilLocalizedString $Message
+
     # Create a custom dialog window
     $dialog = New-Object Windows.Window
     $dialog.Title = $Title
@@ -241,7 +244,7 @@ function Show-CustomDialog {
 
     # Add OK button
     $okButton = New-Object Windows.Controls.Button
-    $okButton.Content = "OK"
+    $okButton.Content = Get-WinUtilLocalizedString "OK"
     $okButton.FontSize = $FontSize
     $okButton.Width = 80
     $okButton.Height = 30

@@ -2,6 +2,7 @@
 BeforeAll {
     Add-Type -AssemblyName PresentationFramework
     $script:repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+    . (Join-Path $script:repoRoot "functions\private\WinUtilLocalization.ps1")
     . (Join-Path $script:repoRoot 'functions/private/Start-WinUtilNextQueuedJob.ps1')
     . (Join-Path $script:repoRoot 'functions/private/Invoke-WinutilThemeChange.ps1')
     function Write-WinUtilLog { param($Message, $Level, $Component) }

@@ -11,6 +11,12 @@ function Invoke-WPFtweaksbutton {
   if (-not ($dnsProvider)) {
     $dnsProvider = "Default"
   }
+  # Accept the localized combobox labels as well as the canonical English values
+  if ($dnsProvider -eq (Get-WinUtilLocalizedString "Default")) {
+    $dnsProvider = "Default"
+  } elseif ($dnsProvider -eq (Get-WinUtilLocalizedString "Fastest")) {
+    $dnsProvider = "Fastest"
+  }
 
   if ($Tweaks.count -eq 0 -and $dnsProvider -eq "Default") {
     Show-WinUtilMessage -Message "Please check the tweaks you wish to perform." -Title "WinUtil" -Button "OK" -Icon "Warning"
@@ -48,13 +54,13 @@ function Invoke-WPFtweaksbutton {
       # Carrying on after the DNS change failed leaves the machine half configured, so the run
       # ends here and the job layer reports it
       if (@($dnsResult)[-1] -ne $true) {
-        throw "The DNS change to $DnsProvider failed, so the remaining tweaks were not applied."
+        throw (Get-WinUtilLocalizedString "The DNS change to {0} failed, so the remaining tweaks were not applied." -Arguments $DnsProvider)
       }
     }
 
     foreach ($tweak in $tweaksToRun) {
       $tweakLabel = Get-WinUtilTweakDisplayName -Key $tweak
-      Step-WinUtilJob -Status "Applying $tweakLabel ($($completedSteps + 1)/$totalSteps)" -Percent ([int](($completedSteps / $totalSteps) * 100))
+      Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Applying {0} ({1}/{2})" -Arguments $tweakLabel, ($completedSteps + 1), $totalSteps) -Percent ([int](($completedSteps / $totalSteps) * 100))
       Measure-WinUtilStep -Scope "Tweaks" -Name $tweak -ScriptBlock {
         Invoke-WinUtilTweaks $tweak
       }

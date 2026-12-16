@@ -5,11 +5,18 @@ function Get-WinUtilTweaksStateReport {
         detection Invoke-WPFGetInstalled uses to check the "Select Installed Tweaks" checkboxes.
     #>
 
-    $categoryFieldNames = [ordered]@{
-        "Essential Tweaks"                    = "essentialTweaks"
-        "Customize Preferences"               = "customizePreferences"
-        "z__Advanced Tweaks - CAUTION"         = "advancedTweaks"
-        "Performance Plans - NOT FOR LAPTOPS" = "performancePlans"
+    $categoryFieldNames = [ordered]@{}
+    foreach ($categoryPair in @(
+        @{ Name = "Essential Tweaks";                    Field = "essentialTweaks" }
+        @{ Name = "Customize Preferences";               Field = "customizePreferences" }
+        @{ Name = "z__Advanced Tweaks - CAUTION";         Field = "advancedTweaks" }
+        @{ Name = "Performance Plans - NOT FOR LAPTOPS"; Field = "performancePlans" }
+    )) {
+        $categoryFieldNames[$categoryPair.Name] = $categoryPair.Field
+        $localizedCategory = Get-WinUtilLocalizedString $categoryPair.Name
+        if ($localizedCategory -ne $categoryPair.Name) {
+            $categoryFieldNames[$localizedCategory] = $categoryPair.Field
+        }
     }
 
     $grouped = [ordered]@{}

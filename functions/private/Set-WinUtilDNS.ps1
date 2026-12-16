@@ -13,6 +13,14 @@ function Set-WinUtilDNS {
     #>
     param($DNSProvider)
 
+    # The tweaks config may be displayed in another language; map the localized labels back to
+    # the canonical provider names used below and in config/dns.json.
+    if ($DNSProvider -eq (Get-WinUtilLocalizedString "Default")) {
+        $DNSProvider = "Default"
+    } elseif ($DNSProvider -eq (Get-WinUtilLocalizedString "Fastest")) {
+        $DNSProvider = "Fastest"
+    }
+
     if($DNSProvider -eq "Default") {
         Write-WinUtilLog -Component "DNS" -Message "DNS provider is Default; no DNS changes applied."
         return $true

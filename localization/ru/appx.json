@@ -1,0 +1,271 @@
+{
+  "WPFAppxMicrosoft_WindowsFeedbackHub": {
+    "Category": "Приложения Microsoft",
+    "Content": "Центр отзывов",
+    "Description": "Позволяет отправлять в Microsoft сообщения об ошибках, предложения по улучшению и диагностические данные.",
+    "Panel": "0",
+    "PackageId": "Microsoft.WindowsFeedbackHub",
+    "StoreId": "9NBLGGH4R32N"
+  },
+  "WPFAppxMicrosoft_GetHelp": {
+    "Category": "Приложения Microsoft",
+    "Content": "Получить справку",
+    "Description": "Предоставляет доступ к автоматическим руководствам по устранению неполадок, справочной документации и поддержке Microsoft.",
+    "Panel": "0",
+    "PackageId": "Microsoft.GetHelp",
+    "StoreId": "9PKDZBMV1H3T"
+  },
+  "WPFAppxMicrosoft_OutlookForWindows": {
+    "Category": "Приложения Microsoft",
+    "Content": "Outlook для Windows",
+    "Description": "Современное управление почтой, планирование календаря и работа с контактами.",
+    "Panel": "0",
+    "PackageId": "Microsoft.OutlookForWindows",
+    "StoreId": "9NRX63209R7B"
+  },
+  "WPFAppxMSTeams": {
+    "Category": "Приложения Microsoft",
+    "Content": "Microsoft Teams",
+    "Description": "Обмен мгновенными сообщениями, видеоконференции, общий доступ к файлам и совместная работа.",
+    "Panel": "0",
+    "PackageId": "MSTeams",
+    "StoreId": "XP8BT8DW290MPQ"
+  },
+  "WPFAppxClipchamp_Clipchamp": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Clipchamp",
+    "Description": "Удобный видеоредактор со встроенными шаблонами, эффектами и монтажом на временной шкале.",
+    "Panel": "0",
+    "PackageId": "Clipchamp.Clipchamp",
+    "StoreId": "9P1J8S7CCWWT"
+  },
+  "WPFAppxMicrosoft_MicrosoftOfficeHub": {
+    "Category": "Приложения Microsoft",
+    "Content": "Microsoft 365",
+    "Description": "Единая панель запуска и обзора для облачных приложений Microsoft 365 и недавних документов.",
+    "Panel": "0",
+    "PackageId": "Microsoft.MicrosoftOfficeHub",
+    "StoreId": "9WZDNCRD29V9"
+  },
+  "WPFAppxMicrosoft_ZuneMusic": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Проигрыватель мультимедиа",
+    "Description": "Воспроизводит локальные аудио- и видеофайлы с современным управлением плейлистами и поддержкой трансляции.",
+    "Panel": "0",
+    "PackageId": "Microsoft.ZuneMusic",
+    "StoreId": "9WZDNCRFJ3PT"
+  },
+  "WPFAppxMicrosoft_BingSearch": {
+    "Category": "Bing и веб-сервисы",
+    "Content": "Поиск Bing",
+    "Description": "Встраивает поисковые возможности Microsoft Bing и веб-сервисы непосредственно в операционную систему.",
+    "Panel": "1",
+    "PackageId": "Microsoft.BingSearch",
+    "StoreId": "9NZBF4GT040C"
+  },
+  "WPFAppxMicrosoftCorporationII_QuickAssist": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Быстрая помощь",
+    "Description": "Позволяет безопасно оказывать удалённую техническую поддержку и делиться экраном через Интернет.",
+    "Panel": "0",
+    "PackageId": "MicrosoftCorporationII.QuickAssist",
+    "StoreId": "9P7BP5VNWKX5"
+  },
+  "WPFAppxMicrosoft_WindowsDevHome": {
+    "Category": "Инструменты разработчика",
+    "Content": "Dev Home",
+    "Description": "Специализированная панель для настройки среды разработчика, синхронизации репозиториев и виджетов оборудования.",
+    "Panel": "1",
+    "PackageId": "Microsoft.Windows.DevHome",
+    "StoreId": "9N8MHTPHNGVV"
+  },
+  "WPFAppxMicrosoft_WindowsCrossDevice": {
+    "Category": "Экосистема Microsoft",
+    "Content": "Мобильные устройства",
+    "Description": "Управляет фоновым подключением к сопряжённым мобильным устройствам на уровне системы. Удаление может отключить кроссплатформенные функции, такие как зеркалирование экрана телефона, передача файлов и мобильная точка доступа, встроенные в «Параметры».",
+    "Panel": "0",
+    "PackageId": "MicrosoftWindows.CrossDevice",
+    "StoreId": "9NTXGKQ8P7N0"
+  },
+  "WPFAppxMicrosoft_Todos": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "To Do",
+    "Description": "Создаёт, отслеживает и синхронизирует личные задачи, умные списки и ежедневные напоминания.",
+    "Panel": "0",
+    "PackageId": "Microsoft.Todos",
+    "StoreId": "9NBLGGH5R558"
+  },
+  "WPFAppxMicrosoft_PowerAutomateDesktop": {
+    "Category": "Инструменты разработчика",
+    "Content": "Power Automate",
+    "Description": "Автоматизирует повторяющиеся рабочие процессы и задачи на компьютере с помощью визуальных сценариев с низким кодом.",
+    "Panel": "1",
+    "PackageId": "Microsoft.PowerAutomateDesktop",
+    "StoreId": "9NFTCH6J7FHV"
+  },
+  "WPFAppxMicrosoft_YourPhone": {
+    "Category": "Экосистема Microsoft",
+    "Content": "Связь с телефоном",
+    "Description": "Синхронизирует текстовые сообщения, уведомления, фотографии и звонки с мобильного устройства на компьютер.",
+    "Panel": "0",
+    "PackageId": "Microsoft.YourPhone",
+    "StoreId": "9NMPJ99VJBWV"
+  },
+  "WPFAppxMicrosoft_MicrosoftStickyNotes": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Записки",
+    "Description": "Создаёт быстрые плавающие текстовые заметки на рабочем столе, которые автоматически синхронизируются между устройствами.",
+    "Panel": "0",
+    "PackageId": "Microsoft.MicrosoftStickyNotes",
+    "StoreId": "9NBLGGH4QGHW"
+  },
+  "WPFAppxMicrosoft_WindowsSoundRecorder": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Звукозапись",
+    "Description": "Записывает и обрезает живой звук с простыми элементами настройки микрофона.",
+    "Panel": "0",
+    "PackageId": "Microsoft.WindowsSoundRecorder",
+    "StoreId": "9WZDNCRFHWKN"
+  },
+  "WPFAppxMicrosoft_WindowsAlarms": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Часы",
+    "Description": "Мировые часы, будильники, таймеры обратного отсчёта, секундомер и учёт сеансов концентрации.",
+    "Panel": "0",
+    "PackageId": "Microsoft.WindowsAlarms",
+    "StoreId": "9WZDNCRFJ3PR"
+  },
+  "WPFAppxMicrosoft_Paint": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Paint",
+    "Description": "Встроенные инструменты для цифрового рисования, базового редактирования изображений и попиксельной работы с графикой.",
+    "Panel": "0",
+    "PackageId": "Microsoft.Paint",
+    "StoreId": "9PCFS5B6T72H"
+  },
+  "WPFAppxMicrosoft_WindowsNotepad": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Блокнот",
+    "Description": "Лёгкий текстовый редактор с поддержкой вкладок для обычных текстовых файлов и фрагментов кода.",
+    "Panel": "0",
+    "PackageId": "Microsoft.WindowsNotepad",
+    "StoreId": "9MSMLRH6LZF3"
+  },
+  "WPFAppxMicrosoft_ScreenSketch": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Ножницы",
+    "Description": "Делает снимки экрана или записывает экран со встроенными пометками, обрезкой изображения и оптическим распознаванием символов (OCR).",
+    "Panel": "0",
+    "PackageId": "Microsoft.ScreenSketch",
+    "StoreId": "9MZ95KL8MR0L"
+  },
+  "WPFAppxMicrosoft_Copilot": {
+    "Category": "Bing и веб-сервисы",
+    "Content": "Copilot",
+    "Description": "Запускает ИИ-помощника Microsoft для контекстных ответов, помощи в творческом письме и интеллектуального веб-поиска.",
+    "Panel": "1",
+    "PackageId": "Microsoft.Copilot",
+    "StoreId": "9NHT9RB2F4HD"
+  },
+  "WPFAppxMicrosoft_WindowsCalculator": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Калькулятор",
+    "Description": "Выполняет стандартные арифметические, научные, инженерные расчёты и преобразование единиц.",
+    "Panel": "0",
+    "PackageId": "Microsoft.WindowsCalculator",
+    "StoreId": "9WZDNCRFHVN5"
+  },
+  "WPFAppxMicrosoft_WindowsCamera": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Камера",
+    "Description": "Делает фотографии и записывает видео через подключённые веб-камеры или устройства захвата.",
+    "Panel": "0",
+    "PackageId": "Microsoft.WindowsCamera",
+    "StoreId": "9WZDNCRFJBBG"
+  },
+  "WPFAppxMicrosoft_WindowsPhotos": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Фотографии",
+    "Description": "Упорядочивает, просматривает и обрезает локальные изображения с базовой коррекцией цвета и созданием альбомов.",
+    "Panel": "0",
+    "PackageId": "Microsoft.Windows.Photos",
+    "StoreId": "9WZDNCRFJBH4"
+  },
+  "WPFAppxMicrosoft_BingNews": {
+    "Category": "Bing и веб-сервисы",
+    "Content": "Новости",
+    "Description": "Собирает последние заголовки, персональные ленты статей и мировые события.",
+    "Panel": "1",
+    "PackageId": "Microsoft.BingNews",
+    "StoreId": "9WZDNCRFHVFW"
+  },
+  "WPFAppxMicrosoft_BingWeather": {
+    "Category": "Bing и веб-сервисы",
+    "Content": "Погода",
+    "Description": "Показывает погоду в реальном времени, карты осадков и исторические метеопрогнозы.",
+    "Panel": "1",
+    "PackageId": "Microsoft.BingWeather",
+    "StoreId": "9WZDNCRFJ3Q2"
+  },
+  "WPFAppxMicrosoft_GamingApp": {
+    "Category": "Xbox и игры",
+    "Content": "Приложение Xbox",
+    "Description": "Основной менеджер игровой библиотеки, интерфейс сообщества и панель PC Game Pass.",
+    "Panel": "1",
+    "PackageId": "Microsoft.GamingApp",
+    "StoreId": "9MV0B5HZVK9Z"
+  },
+  "WPFAppxMicrosoft_XboxGamingOverlay": {
+    "Category": "Xbox и игры",
+    "Content": "Xbox Game Bar",
+    "Description": "Настраиваемые внутриигровые виджеты, ползунки баланса звука, средства мониторинга системы и запись игр.",
+    "Panel": "1",
+    "PackageId": "Microsoft.XboxGamingOverlay",
+    "StoreId": "9NZKPSTSNW4P"
+  },
+  "WPFAppxMicrosoft_XboxIdentityProvider": {
+    "Category": "Xbox и игры",
+    "Content": "Поставщик удостоверений Xbox",
+    "Description": "Управляет проверкой подлинности пользователей сети Xbox и фоновой проверкой учётной записи для подключённых игр. Внимание: удаление может нарушить вход в учётную запись Microsoft в играх и приложениях, не связанных с Xbox, но использующих эту систему проверки подлинности.",
+    "Panel": "1",
+    "PackageId": "Microsoft.XboxIdentityProvider",
+    "StoreId": "9WZDNCRD1HKW"
+  },
+  "WPFAppxMicrosoft_XboxSpeechToTextOverlay": {
+    "Category": "Xbox и игры",
+    "Content": "Оверлей распознавания речи Xbox",
+    "Description": "Системные субтитры для специальных возможностей и преобразование голоса в текст для игровых чатов.",
+    "Panel": "1",
+    "PackageId": "Microsoft.XboxSpeechToTextOverlay"
+  },
+  "WPFAppxMicrosoft_Xbox_TCUI": {
+    "Category": "Xbox и игры",
+    "Content": "Xbox TCUI",
+    "Description": "Основные модули интерфейса подключения учётной записи для единого входа в играх. Внимание: удаление может нарушить проверку подлинности Microsoft в играх и приложениях, которым не требуется приложение Xbox.",
+    "Panel": "1",
+    "PackageId": "Microsoft.Xbox.TCUI"
+  },
+  "WPFAppxMicrosoft_StartExperiencesApp": {
+    "Category": "Bing и веб-сервисы",
+    "Content": "Приложение Start Experiences",
+    "Description": "Обеспечивает работу панели виджетов Windows: персонализированная лента новостей, погоды, спорта и финансов.",
+    "Panel": "1",
+    "PackageId": "Microsoft.StartExperiencesApp",
+    "StoreId": "9PC1H9VN18CM"
+  },
+  "WPFAppxMicrosoft_MicrosoftSolitaireCollection": {
+    "Category": "Xbox и игры",
+    "Content": "Коллекция пасьянсов",
+    "Description": "Встроенные карточные игры, включая «Косынку», «Паука», «Свободную ячейку», «Пирамиду» и TriPeaks, а также ежедневные испытания.",
+    "Panel": "1",
+    "PackageId": "Microsoft.MicrosoftSolitaireCollection"
+  },
+  "WPFAppxMicrosoft_ZuneVideo": {
+    "Category": "Утилиты и продуктивность",
+    "Content": "Фильмы и ТВ",
+    "Description": "Стандартный видеопроигрыватель и магазин для покупки или аренды фильмов и сериалов.",
+    "Panel": "0",
+    "PackageId": "Microsoft.ZuneVideo",
+    "StoreId": "9WZDNCRFJ3P2"
+  }
+}

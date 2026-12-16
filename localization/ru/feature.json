@@ -1,0 +1,357 @@
+{
+  "WPFFeaturesdotnet": {
+    "Content": ".NET Framework (версии 2, 3, 4) — включить",
+    "Description": ".NET и .NET Framework — платформа разработки, включающая инструменты, языки программирования и библиотеки для создания приложений разных типов.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [
+      "NetFx4-AdvSrvs",
+      "NetFx3"
+    ],
+    "InvokeScript": [],
+    "link": "https://winutil.christitus.com/code-reference/features/features/dotnet"
+  },
+  "WPFFixesNTPPool": {
+    "Content": "NTP-сервер — включить",
+    "Description": "Заменяет стандартный NTP-сервер Windows (time.windows.com) на pool.ntp.org для более точной и надёжной синхронизации времени.",
+    "category": "Исправления",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFFixesNTPPool",
+    "link": "https://winutil.christitus.com/code-reference/features/fixes/ntppool"
+  },
+  "WPFFeatureshyperv": {
+    "Content": "Hyper-V — включить",
+    "Description": "Hyper-V — продукт аппаратной виртуализации от Microsoft, позволяющий создавать виртуальные машины и управлять ими.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [
+      "Microsoft-Hyper-V-All"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/features/hyperv"
+  },
+  "WPFFeatureslegacymedia": {
+    "Content": "Компоненты устаревших медиа (WMP, DirectPlay) — включить",
+    "Description": "Включает устаревшие компоненты из предыдущих версий Windows.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [
+      "WindowsMediaPlayer",
+      "MediaPlayback",
+      "DirectPlay",
+      "LegacyComponents"
+    ],
+    "InvokeScript": [],
+    "link": "https://winutil.christitus.com/code-reference/features/features/legacymedia"
+  },
+  "WPFFeaturewsl": {
+    "Content": "Подсистема Windows для Linux (WSL) — включить",
+    "Description": "Подсистема Windows для Linux — дополнительный компонент Windows, позволяющий запускать программы Linux непосредственно в Windows без отдельной виртуальной машины или двойной загрузки.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [
+      "VirtualMachinePlatform",
+      "Microsoft-Windows-Subsystem-Linux"
+    ],
+    "InvokeScript": [],
+    "link": "https://winutil.christitus.com/code-reference/features/features/wsl"
+  },
+  "WPFFeaturenfs": {
+    "Content": "Сетевая файловая система (NFS) — включить",
+    "Description": "Сетевая файловая система (NFS) — механизм хранения файлов в сети.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [
+      "ServicesForNFS-ClientOnly",
+      "ClientForNFS-Infrastructure",
+      "NFS-Administration"
+    ],
+    "InvokeScript": [
+      "nfsadmin client stop",
+      "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\ClientForNFS\\CurrentVersion\\Default' -Name 'AnonymousUID' -Type DWord -Value 0",
+      "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\ClientForNFS\\CurrentVersion\\Default' -Name 'AnonymousGID' -Type DWord -Value 0",
+      "nfsadmin client start",
+      "nfsadmin client localhost config fileaccess=755 SecFlavors=+sys -krb5 -krb5i"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/features/nfs"
+  },
+  "WPFFeatureRegBackup": {
+    "Content": "Резервная копия реестра (ежедневно в 00:30) — включить",
+    "Description": "Включает ежедневное резервное копирование реестра, ранее отключённое Microsoft в Windows 10 1803.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [],
+    "InvokeScript": [
+      "\n      New-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager' -Name 'EnablePeriodicBackup' -Type DWord -Value 1 -Force\n      New-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Configuration Manager' -Name 'BackupCount' -Type DWord -Value 2 -Force\n      $action = New-ScheduledTaskAction -Execute 'schtasks' -Argument '/run /i /tn \"\\Microsoft\\Windows\\Registry\\RegIdleBackup\"'\n      $trigger = New-ScheduledTaskTrigger -Daily -At 00:30\n      Register-ScheduledTask -Action $action -Trigger $trigger -TaskName 'AutoRegBackup' -Description 'Create System Registry Backups' -User 'System'\n      "
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/features/regbackup"
+  },
+  "WPFFeatureEnableLegacyRecovery": {
+    "Content": "Устаревшее меню восстановления F8 — включить",
+    "Description": "Включает экран дополнительных вариантов загрузки, позволяющий запускать Windows в расширенных режимах устранения неполадок.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [],
+    "InvokeScript": [
+      "bcdedit /set bootmenupolicy legacy"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/features/enablelegacyrecovery"
+  },
+  "WPFFeatureDisableLegacyRecovery": {
+    "Content": "Устаревшее меню восстановления F8 — отключить",
+    "Description": "Отключает экран дополнительных вариантов загрузки, позволяющий запускать Windows в расширенных режимах устранения неполадок.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [],
+    "InvokeScript": [
+      "bcdedit /set bootmenupolicy standard"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/features/disablelegacyrecovery"
+  },
+  "WPFFeaturesSandbox": {
+    "Content": "Windows Sandbox (песочница) — включить",
+    "Description": "Windows Sandbox — лёгкая виртуальная машина, предоставляющая временную рабочую среду для безопасного изолированного запуска приложений и программ.",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "feature": [
+      "Containers-DisposableClientVM"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/features/sandbox"
+  },
+  "WPFFeatureInstall": {
+    "Content": "Установить компоненты",
+    "category": "Компоненты Windows",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFFeatureInstall",
+    "link": "https://winutil.christitus.com/code-reference/features/features/install"
+  },
+  "WPFPanelAutologin": {
+    "Content": "Автовход — запустить",
+    "category": "Исправления",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFPanelAutologin",
+    "link": "https://winutil.christitus.com/code-reference/features/fixes/autologin"
+  },
+  "WPFFixesUpdate": {
+    "Content": "Центр обновления Windows — сбросить",
+    "category": "Исправления",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFFixesUpdate",
+    "link": "https://winutil.christitus.com/code-reference/features/fixes/update"
+  },
+  "WPFFixesNetwork": {
+    "Content": "Сеть — сбросить",
+    "category": "Исправления",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFFixesNetwork",
+    "link": "https://winutil.christitus.com/code-reference/features/fixes/network"
+  },
+  "WPFPanelDISM": {
+    "Content": "Проверка повреждений системы — запустить",
+    "category": "Исправления",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFSystemRepair",
+    "link": "https://winutil.christitus.com/code-reference/features/fixes/dism"
+  },
+  "WPFFixesWinget": {
+    "Content": "WinGet — переустановить",
+    "category": "Исправления",
+    "panel": "1",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFFixesWinget",
+    "link": "https://winutil.christitus.com/code-reference/features/fixes/winget"
+  },
+  "WPFPanelComputer": {
+    "Content": "Управление компьютером",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "compmgmt.msc"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/computer"
+  },
+  "WPFPanelControl": {
+    "Content": "Панель управления",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "control"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/control"
+  },
+  "WPFPanelMouse": {
+    "Content": "Свойства: Мышь",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "main.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/mouse"
+  },
+  "WPFPanelNetwork": {
+    "Content": "Сетевые подключения",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "ncpa.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/network"
+  },
+  "WPFPanelPower": {
+    "Content": "Электропитание",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "powercfg.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/power"
+  },
+  "WPFPanelPrinter": {
+    "Content": "Принтеры и сканеры",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "Start-Process 'shell:::{A8A91A66-3A7D-4424-8D24-04E180695C7A}'"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/printer"
+  },
+  "WPFPanelPrograms": {
+    "Content": "Программы и компоненты",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "appwiz.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/programs"
+  },
+  "WPFPanelRegion": {
+    "Content": "Язык и регион",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "intl.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/region"
+  },
+  "WPFPanelSecurity": {
+    "Content": "Безопасность и обслуживание",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "wscui.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/security"
+  },
+  "WPFPanelSound": {
+    "Content": "Звук",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "mmsys.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/sound"
+  },
+  "WPFPanelSystem": {
+    "Content": "Свойства системы",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "sysdm.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/system"
+  },
+  "WPFPanelTimedate": {
+    "Content": "Дата и время",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "timedate.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/timedate"
+  },
+  "WPFPanelFirewall": {
+    "Content": "Брандмауэр Защитника Windows",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "firewall.cpl"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/firewall"
+  },
+  "WPFPanelRestore": {
+    "Content": "Восстановление системы",
+    "category": "Классические панели Windows",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "InvokeScript": [
+      "rstrui.exe"
+    ],
+    "link": "https://winutil.christitus.com/code-reference/features/legacy-windows-panels/restore"
+  },
+  "WPFWinUtilInstallPSProfile": {
+    "Content": "Профиль PowerShell от CTT — установить",
+    "category": "Профиль PowerShell (только PowerShell 7+)",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WinUtilInstallPSProfile",
+    "link": "https://winutil.christitus.com/code-reference/features/powershell-profile-powershell-7--only/installpsprofile"
+  },
+  "WPFWinUtilUninstallPSProfile": {
+    "Content": "Профиль PowerShell от CTT — удалить",
+    "category": "Профиль PowerShell (только PowerShell 7+)",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WinUtilUninstallPSProfile",
+    "link": "https://winutil.christitus.com/code-reference/features/powershell-profile-powershell-7--only/uninstallpsprofile"
+  },
+  "WPFWinUtilSSHServer": {
+    "Content": "Сервер OpenSSH — включить",
+    "category": "Удалённый доступ",
+    "panel": "2",
+    "Type": "Button",
+    "ButtonWidth": "300",
+    "function": "Invoke-WPFSSHServer",
+    "link": "https://winutil.christitus.com/code-reference/features/remote-access/sshserver"
+  }
+}

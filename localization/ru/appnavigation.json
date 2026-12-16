@@ -1,0 +1,83 @@
+{
+    "WPFInstall": {
+        "Content": "Установить/обновить программы",
+        "Category": "____Действия",
+        "Type": "Button",
+        "Order": "1",
+        "Description": "Установить или обновить выбранные программы"
+    },
+    "WPFUninstall": {
+        "Content": "Удалить программы",
+        "Category": "____Действия",
+        "Type": "Button",
+        "Order": "2",
+        "Description": "Удалить выбранные программы"
+    },
+    "WPFInstallUpgrade": {
+        "Content": "Обновить все программы",
+        "Category": "____Действия",
+        "Type": "Button",
+        "Order": "3",
+        "Description": "Обновить все программы до последней версии"
+    },
+    "WingetRadioButton": {
+        "Content": "WinGet",
+        "Category": "__Менеджер пакетов",
+        "Type": "RadioButton",
+        "GroupName": "PackageManagerGroup",
+        "Checked": true,
+        "Order": "1",
+        "Description": "Использовать WinGet для управления пакетами"
+    },
+    "ChocoRadioButton": {
+        "Content": "Chocolatey",
+        "Category": "__Менеджер пакетов",
+        "Type": "RadioButton",
+        "GroupName": "PackageManagerGroup",
+        "Checked": false,
+        "Order": "2",
+        "Description": "Использовать Chocolatey для управления пакетами"
+    },
+    "WPFCollapseAllCategories": {
+        "Content": "Свернуть все категории",
+        "Category": "__Выбор",
+        "Type": "Button",
+        "Order": "1",
+        "Description": "Свернуть все категории программ"
+    },
+    "WPFExpandAllCategories": {
+        "Content": "Развернуть все категории",
+        "Category": "__Выбор",
+        "Type": "Button",
+        "Order": "2",
+        "Description": "Развернуть все категории программ"
+    },
+    "WPFClearInstallSelection": {
+        "Content": "Очистить выбор",
+        "Category": "__Выбор",
+        "Type": "Button",
+        "Order": "3",
+        "Description": "Сбросить выбор программ"
+    },
+    "WPFGetInstalled": {
+        "Content": "Показать установленные",
+        "Category": "__Выбор",
+        "Type": "Button",
+        "Order": "4",
+        "Description": "Показать установленные программы"
+    },
+    "WPFselectedAppsButton": {
+        "Content": "Выбрано программ: 0",
+        "Category": "__Выбор",
+        "Type": "Button",
+        "Order": "5",
+        "Description": "Показать выбранные программы"
+    },
+    "WPFInstallFOSSInfo": {
+        "Content": "Свободное и открытое ПО (FOSS)",
+        "Category": "__Выбор",
+        "Type": "Note",
+        "Order": "0",
+        "Description": "Информация о значке #FOSS в карточках программ"
+    }
+}

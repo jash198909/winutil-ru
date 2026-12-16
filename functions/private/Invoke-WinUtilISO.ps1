@@ -22,7 +22,7 @@ function Invoke-WinUtilRobocopy {
         throw "robocopy could not copy every file from $Source to $Destination (exit code $code)."
     }
 
-    Write-WinUtilISOLog "robocopy finished with exit code $code."
+    Write-WinUtilISOLog (Get-WinUtilLocalizedString "robocopy finished with exit code {0}." -Arguments $code)
 }
 
 function Write-WinUtilISOLog {
@@ -46,15 +46,17 @@ function Write-WinUtilISOLog {
         Write-WinUtilLog -Level $Level -Component "Win11Creator" -Message $Message
     }
 
+    $displayMessage = Get-WinUtilLocalizedString $Message
     Invoke-WPFUIThread -Async -Parameters @{
-        LogLine = "[$((Get-Date).ToString('HH:mm:ss'))] $Message"
+        LogLine = "[$((Get-Date).ToString('HH:mm:ss'))] $displayMessage"
+        ReadyText = (Get-WinUtilLocalizedString "Ready. Please select a Windows 11 ISO to begin.")
     } -ScriptBlock {
-        param($LogLine)
+        param($LogLine, $ReadyText)
 
         $box = $sync["WPFWin11ISOStatusLog"]
         if ($null -eq $box) { return }
 
-        if ($box.Text -eq "Ready. Please select a Windows 11 ISO to begin.") {
+        if ($box.Text -eq $ReadyText -or $box.Text -eq "Ready. Please select a Windows 11 ISO to begin.") {
             $box.Text = $LogLine
         } else {
             $box.Text += "`n$LogLine"
@@ -87,6 +89,10 @@ function Set-WinUtilISOStep {
 
         [switch]$Reverse
     )
+
+    if (-not [string]::IsNullOrEmpty($Label)) {
+        $Label = Get-WinUtilLocalizedString $Label
+    }
 
     Invoke-WPFUIThread -Parameters @{ Step = $Step; Label = $Label; Reverse = [bool]$Reverse } -ScriptBlock {
         param($Step, $Label, $Reverse)
@@ -165,7 +171,7 @@ function Invoke-WinUtilISOBrowse {
     Add-Type -AssemblyName System.Windows.Forms
 
     $dlg = [System.Windows.Forms.OpenFileDialog]::new()
-    $dlg.Title            = "Select Windows 11 ISO"
+    $dlg.Title            = Get-WinUtilLocalizedString "Select Windows 11 ISO"
     $dlg.Filter           = "ISO files (*.iso)|*.iso|All files (*.*)|*.*"
     $dlg.InitialDirectory = [System.Environment]::GetFolderPath("Desktop")
 
@@ -175,19 +181,19 @@ function Invoke-WinUtilISOBrowse {
     $fileSizeGB = [math]::Round((Get-Item $isoPath).Length / 1GB, 2)
 
     $sync["WPFWin11ISOPath"].Text           = $isoPath
-    $sync["WPFWin11ISOFileInfo"].Text       = "File size: $fileSizeGB GB"
+    $sync["WPFWin11ISOFileInfo"].Text       = Get-WinUtilLocalizedString "File size: {0} GB" -Arguments $fileSizeGB
     $sync["WPFWin11ISOFileInfo"].Visibility = "Visible"
     $sync["WPFWin11ISOVerifyResultPanel"].Visibility  = "Collapsed"
 
     Set-WinUtilISOStep -Step "Select"
 
-    Write-WinUtilISOLog "ISO selected: $isoPath  ($fileSizeGB GB)"
+    Write-WinUtilISOLog (Get-WinUtilLocalizedString "ISO selected: {0}  ({1} GB)" -Arguments $isoPath, $fileSizeGB)
 }
 
 function Invoke-WinUtilISOMountAndVerify {
     $isoPath = $sync["WPFWin11ISOPath"].Text
 
-    if ([string]::IsNullOrWhiteSpace($isoPath) -or $isoPath -eq "No ISO selected...") {
+    if ([string]::IsNullOrWhiteSpace($isoPath) -or $isoPath -eq "No ISO selected..." -or $isoPath -eq (Get-WinUtilLocalizedString "No ISO selected...")) {
         Show-WinUtilMessage -Message "Please select an ISO file first." -Title "No ISO Selected" -Button "OK" -Icon "Warning" | Out-Null
         return
     }
@@ -213,10 +219,10 @@ function Invoke-WinUtilISOMountAndVerify {
             if ($previous -and $previous -ne $isoPath -and (Get-DiskImage -ImagePath $previous -ErrorAction SilentlyContinue).Attached) {
                 try {
                     Dismount-DiskImage -ImagePath $previous -ErrorAction Stop
-                    Write-WinUtilISOLog "Dismounted the previously verified ISO: $previous"
+                    Write-WinUtilISOLog (Get-WinUtilLocalizedString "Dismounted the previously verified ISO: {0}" -Arguments $previous)
                 } catch {
-                    Write-WinUtilISOLog -Level "ERROR" -Message "Could not dismount the previously verified ISO ${previous}: $_"
-                    Show-WinUtilMessage -Message "The previously verified ISO is still mounted and could not be dismounted:`n`n$previous`n`nDismount it yourself, then select an ISO again." -Title "Previous ISO Still Mounted" -Button "OK" -Icon "Error" | Out-Null
+                    Write-WinUtilISOLog -Level "ERROR" -Message (Get-WinUtilLocalizedString "Could not dismount the previously verified ISO {0}: {1}" -Arguments $previous, "$_")
+                    Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "The previously verified ISO is still mounted and could not be dismounted:`n`n{0}`n`nDismount it yourself, then select an ISO again." -Arguments $previous) -Title "Previous ISO Still Mounted" -Button "OK" -Icon "Error" | Out-Null
                     $stillMounted = [System.InvalidOperationException]::new("Could not dismount the previously verified ISO $previous.")
                     $stillMounted.Data["WinUtilErrorReported"] = $true
                     throw $stillMounted
@@ -228,7 +234,7 @@ function Invoke-WinUtilISOMountAndVerify {
             $sync["Win11ISOWimPath"] = $null
             $sync["Win11ISOImagePath"] = $null
 
-            Write-WinUtilISOLog "Mounting ISO: $isoPath"
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Mounting ISO: {0}" -Arguments $isoPath)
             Step-WinUtilJob -Status "Mounting ISO..." -Percent 10
 
             Mount-DiskImage -ImagePath $isoPath -ErrorAction Stop
@@ -249,7 +255,7 @@ function Invoke-WinUtilISOMountAndVerify {
             }
 
             $driveLetter = "${letter}:"
-            Write-WinUtilISOLog "Mounted at drive $driveLetter"
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Mounted at drive {0}" -Arguments $driveLetter)
 
             Step-WinUtilJob -Status "Verifying ISO contents..." -Percent 30
 
@@ -332,7 +338,7 @@ function Invoke-WinUtilISOMountAndVerify {
                     Write-WinUtilISOLog "Verification failed; dismounting source ISO."
                     Dismount-DiskImage -ImagePath $isoPath -ErrorAction Stop
                 } catch {
-                    Write-WinUtilISOLog -Level "WARN" -Message "Could not dismount ISO after verification failed: $_"
+                    Write-WinUtilISOLog -Level "WARN" -Message (Get-WinUtilLocalizedString "Could not dismount ISO after verification failed: {0}" -Arguments "$_")
                 }
             }
 
@@ -403,14 +409,14 @@ function Invoke-WinUtilISOModify {
 
         $modified = $false
         try {
-            Write-WinUtilISOLog "Selected edition: $SelectedEditionName (Index $SelectedWimIndex)"
-            Write-WinUtilISOLog "Creating working directory: $workDir"
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Selected edition: {0} (Index {1})" -Arguments $SelectedEditionName, $SelectedWimIndex)
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Creating working directory: {0}" -Arguments $workDir)
 
             $isoContents = Join-Path $workDir "iso_contents"
             New-Item -ItemType Directory -Path $isoContents -Force | Out-Null
             Step-WinUtilJob -Status "Copying ISO contents..." -Percent 10
 
-            Write-WinUtilISOLog "Copying ISO contents from $DriveLetter to $isoContents..."
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Copying ISO contents from {0} to {1}..." -Arguments $DriveLetter, $isoContents)
             Invoke-WinUtilRobocopy -Source $DriveLetter -Destination $isoContents -Arguments @("/E","/NFL","/NDL","/NJH","/NJS")
             Write-WinUtilISOLog "ISO contents copied."
             Step-WinUtilJob -Status "Preparing setup media..." -Percent 25
@@ -444,13 +450,13 @@ function Invoke-WinUtilISOModify {
 
             if ($driversInjected.Value) {
                 Step-WinUtilJob -Status "Finalizing install image..." -Percent 70
-                Write-WinUtilISOLog "Added current-system drivers to $sourceImageFileName index $SelectedWimIndex."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Added current-system drivers to {0} index {1}." -Arguments $sourceImageFileName, $SelectedWimIndex)
             } elseif ($InjectDrivers) {
                 Step-WinUtilJob -Status "Preserving install image..." -Percent 70
-                Write-WinUtilISOLog "No current-system drivers were injected into $sourceImageFileName index $SelectedWimIndex; install.wim was left unchanged. Review the warning log entries for details."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "No current-system drivers were injected into {0} index {1}; install.wim was left unchanged. Review the warning log entries for details." -Arguments $sourceImageFileName, $SelectedWimIndex)
             } else {
                 Step-WinUtilJob -Status "Preserving install image..." -Percent 70
-                Write-WinUtilISOLog "Preserved the original $sourceImageFileName without mounting, exporting, or modifying it."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Preserved the original {0} without mounting, exporting, or modifying it." -Arguments $sourceImageFileName)
             }
 
             Step-WinUtilJob -Status "Dismounting source ISO..." -Percent 80
@@ -466,10 +472,10 @@ function Invoke-WinUtilISOModify {
             Set-WinUtilISOStep -Step "Output"
             $modified = $true
         } catch {
-            Write-WinUtilISOLog -Level "ERROR" -Message "Modification failed: $_"
+            Write-WinUtilISOLog -Level "ERROR" -Message (Get-WinUtilLocalizedString "Modification failed: {0}" -Arguments "$_")
             $_.Exception.Data["WinUtilErrorReported"] = $true
 
-            Show-WinUtilMessage -Message "An error occurred during install.wim modification:`n`n$_" -Title "Modification Error" -Button "OK" -Icon "Error" | Out-Null
+            Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "An error occurred during install.wim modification:`n`n{0}" -Arguments "$_") -Title "Modification Error" -Button "OK" -Icon "Error" | Out-Null
 
             throw
         } finally {
@@ -486,7 +492,7 @@ function Invoke-WinUtilISOModify {
 
                 try {
                     if (Test-Path $workDir) {
-                        Write-WinUtilISOLog "Cleaning up: removing temp directory $workDir..."
+                        Write-WinUtilISOLog (Get-WinUtilLocalizedString "Cleaning up: removing temp directory {0}..." -Arguments $workDir)
                         Remove-Item -Path $workDir -Recurse -Force
                     }
                 } catch { Write-WinUtilISOLog -Level "WARN" -Message "Could not remove temp directory during cleanup: $_" }
@@ -542,18 +548,18 @@ function Invoke-WinUtilISOCheckExistingWork {
     Set-WinUtilISOStep -Step "Output"
 
     $modified = $existingWorkDir.LastWriteTime.ToString("yyyy-MM-dd HH:mm")
-    Write-WinUtilISOLog "Existing working directory found: $($existingWorkDir.FullName)"
-    Write-WinUtilISOLog "Last modified: $modified - Skipping the earlier steps and resuming at the output step."
+    Write-WinUtilISOLog (Get-WinUtilLocalizedString "Existing working directory found: {0}" -Arguments $existingWorkDir.FullName)
+    Write-WinUtilISOLog (Get-WinUtilLocalizedString "Last modified: {0} - Skipping the earlier steps and resuming at the output step." -Arguments $modified)
     Write-WinUtilISOLog "Click 'Start Over' if you want to start over with a new ISO."
 
-    Show-WinUtilMessage -Message "A previous WinUtil ISO working directory was found:`n`n$($existingWorkDir.FullName)`n`n(Last modified: $modified)`n`nThe output step has been restored so you can save the already-modified image.`n`nClick 'Start Over' there if you want to start over." -Title "Existing Work Found" -Button "OK" -Icon "Info" | Out-Null
+    Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "A previous WinUtil ISO working directory was found:`n`n{0}`n`n(Last modified: {1})`n`nThe output step has been restored so you can save the already-modified image.`n`nClick 'Start Over' there if you want to start over." -Arguments $existingWorkDir.FullName, $modified) -Title "Existing Work Found" -Button "OK" -Icon "Info" | Out-Null
 }
 
 function Invoke-WinUtilISOCleanAndReset {
     $workDir = $sync["Win11ISOWorkDir"]
 
     if ($workDir -and (Test-Path $workDir)) {
-        $confirm = Show-WinUtilMessage -Message "This will delete the temporary working directory:`n`n$workDir`n`nAnd reset the interface back to the start.`n`nContinue?" -Title "Start Over" -Button "YesNo" -Icon "Warning"
+        $confirm = Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "This will delete the temporary working directory:`n`n{0}`n`nAnd reset the interface back to the start.`n`nContinue?" -Arguments $workDir) -Title "Start Over" -Button "YesNo" -Icon "Warning"
         if ($confirm -ne "Yes") { return }
     }
 
@@ -572,7 +578,7 @@ function Invoke-WinUtilISOCleanAndReset {
                     $mountedImages = Get-WindowsImage -Mounted | Where-Object { $_.Path -like "$workDir*" }
                     if ($mountedImages) {
                         foreach ($img in $mountedImages) {
-                            Write-WinUtilISOLog "Dismounting WIM at: $($img.Path) (discarding changes)..."
+                            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Dismounting WIM at: {0} (discarding changes)..." -Arguments $img.Path)
                             Step-WinUtilJob -Status "Dismounting WIM image..." -Percent 3
                             Dismount-WindowsImage -Path $img.Path -Discard
                             Write-WinUtilISOLog "WIM dismounted successfully."
@@ -583,14 +589,14 @@ function Invoke-WinUtilISOCleanAndReset {
                         & dism /English /Cleanup-Wim | ForEach-Object { Write-WinUtilISOLog $_ }
                     }
                 } catch {
-                    Write-WinUtilISOLog -Level "WARN" -Message "Could not dismount WIM cleanly. Attempting DISM /Cleanup-Wim fallback: $_"
+                    Write-WinUtilISOLog -Level "WARN" -Message (Get-WinUtilLocalizedString "Could not dismount WIM cleanly. Attempting DISM /Cleanup-Wim fallback: {0}" -Arguments "$_")
                     try { & dism /English /Cleanup-Wim | ForEach-Object { Write-WinUtilISOLog $_ } }
                     catch { Write-WinUtilISOLog -Level "WARN" -Message "DISM /Cleanup-Wim also failed: $_" }
                 }
             }
 
             if ($workDir -and (Test-Path $workDir)) {
-                Write-WinUtilISOLog "Scanning files to delete in: $workDir"
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Scanning files to delete in: {0}" -Arguments $workDir)
                 Step-WinUtilJob -Status "Scanning files..." -Percent 5
 
                 $allFiles = @(Get-ChildItem -Path $workDir -File -Recurse -Force)
@@ -599,14 +605,14 @@ function Invoke-WinUtilISOCleanAndReset {
                 $total   = $allFiles.Count
                 $deleted = 0
 
-                Write-WinUtilISOLog "Found $total files to delete."
+                Write-WinUtilISOLog (Get-WinUtilLocalizedString "Found {0} files to delete." -Arguments $total)
 
                 foreach ($f in $allFiles) {
                     try { Remove-Item -Path $f.FullName -Force } catch { Write-WinUtilISOLog -Level "WARN" -Message "Could not delete $($f.FullName): $_" }
                     $deleted++
                     if ($deleted % 100 -eq 0 -or $deleted -eq $total) {
                         $pct = [math]::Round(($deleted / [Math]::Max($total, 1)) * 85) + 5
-                        Step-WinUtilJob -Status "Deleting files in $($f.Directory.Name)... ($deleted / $total)" -Percent $pct
+                        Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Deleting files in {0}... ({1} / {2})" -Arguments $f.Directory.Name, $deleted, $total) -Percent $pct
                     }
                 }
 
@@ -617,7 +623,7 @@ function Invoke-WinUtilISOCleanAndReset {
                 try { Remove-Item -Path $workDir -Recurse -Force } catch { Write-WinUtilISOLog -Level "WARN" -Message "Could not delete temp directory ${WorkDir}: $_" }
 
                 if (Test-Path $workDir) {
-                    Write-WinUtilISOLog -Level "WARN" -Message "Some items could not be deleted in $workDir"
+                    Write-WinUtilISOLog -Level "WARN" -Message (Get-WinUtilLocalizedString "Some items could not be deleted in {0}" -Arguments $workDir)
                 } else {
                     Write-WinUtilISOLog "Temp directory deleted successfully."
                 }
@@ -637,13 +643,13 @@ function Invoke-WinUtilISOCleanAndReset {
             $sync["Win11ISOUSBDisks"]    = $null
 
             Invoke-WPFUIThread -ScriptBlock {
-                $sync["WPFWin11ISOPath"].Text                    = "No ISO selected..."
+                $sync["WPFWin11ISOPath"].Text                    = Get-WinUtilLocalizedString "No ISO selected..."
                 $sync["WPFWin11ISOFileInfo"].Visibility          = "Hidden"
                 $sync["WPFWin11ISOVerifyResultPanel"].Visibility = "Collapsed"
                 $sync["WPFWin11ISOOptionUSB"].Visibility         = "Collapsed"
                 $sync["WPFWin11ISODonePanel"].Visibility         = "Collapsed"
                 $sync["WPFWin11ISOModifyButton"].IsEnabled       = $true
-                $sync["WPFWin11ISOStatusLog"].Text               = "Ready. Please select a Windows 11 ISO to begin."
+                $sync["WPFWin11ISOStatusLog"].Text               = Get-WinUtilLocalizedString "Ready. Please select a Windows 11 ISO to begin."
                 Set-WinUtilISOStep -Step "Select"
             }
             Step-WinUtilJob -Hide
@@ -670,7 +676,7 @@ function Invoke-WinUtilISOExport {
     Add-Type -AssemblyName System.Windows.Forms
 
     $dlg = [System.Windows.Forms.SaveFileDialog]::new()
-    $dlg.Title            = "Save Modified Windows 11 ISO"
+    $dlg.Title            = Get-WinUtilLocalizedString "Save Modified Windows 11 ISO"
     $dlg.Filter           = "ISO files (*.iso)|*.iso"
     $dlg.FileName         = "Win11_Modified_$(Get-Date -Format 'yyyyMMdd').iso"
     $dlg.InitialDirectory = [System.Environment]::GetFolderPath("Desktop")
@@ -694,7 +700,7 @@ function Invoke-WinUtilISOExport {
                 throw "oscdimg.exe could not be found or installed automatically."
             }
 
-            Write-WinUtilISOLog "Exporting to ISO: $outputISO"
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "Exporting to ISO: {0}" -Arguments $outputISO)
             Step-WinUtilJob -Status "Building ISO..." -Percent 10
 
             $bootData    = "2#p0,e,b`"$contentsDir\boot\etfsboot.com`"#pEF,e,b`"$contentsDir\efi\microsoft\boot\efisys.bin`""
@@ -747,20 +753,20 @@ function Invoke-WinUtilISOExport {
             }
 
             Step-WinUtilJob -Status "ISO exported" -Percent 100
-            Write-WinUtilISOLog "ISO exported successfully: $outputISO"
+            Write-WinUtilISOLog (Get-WinUtilLocalizedString "ISO exported successfully: {0}" -Arguments $outputISO)
             Invoke-WPFUIThread -Parameters @{ OutputISO = $outputISO } -ScriptBlock {
                 param($OutputISO)
 
-                $sync["WPFWin11ISODoneLabel"].Text        = "ISO saved to $OutputISO"
+                $sync["WPFWin11ISODoneLabel"].Text        = Get-WinUtilLocalizedString "ISO saved to {0}" -Arguments $OutputISO
                 $sync["WPFWin11ISODonePanel"].Visibility  = "Visible"
             }
             Set-WinUtilISOStep -Step "Output"
-            Show-WinUtilMessage -Message "ISO exported successfully!`n`n$outputISO" -Title "Export Complete" -Button "OK" -Icon "Info" | Out-Null
+            Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "ISO exported successfully!`n`n{0}" -Arguments $outputISO) -Title "Export Complete" -Button "OK" -Icon "Info" | Out-Null
         } catch {
-            Write-WinUtilISOLog -Level "ERROR" -Message "ISO export failed: $_"
+            Write-WinUtilISOLog -Level "ERROR" -Message (Get-WinUtilLocalizedString "ISO export failed: {0}" -Arguments "$_")
             $_.Exception.Data["WinUtilErrorReported"] = $true
             Set-WinUtilISOStep -Step "Output"
-            Show-WinUtilMessage -Message "ISO export failed:`n`n$_" -Title "Error" -Button "OK" -Icon "Error" | Out-Null
+            Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "ISO export failed:`n`n{0}" -Arguments "$_") -Title "Error" -Button "OK" -Icon "Error" | Out-Null
             throw
         } finally {
             Invoke-WPFUIThread -ScriptBlock {
@@ -827,13 +833,13 @@ function Get-WinUtilOscdimgPath {
 
         $winget = Get-Command winget
         $result = & $winget install -e --id Microsoft.OSCDIMG --accept-package-agreements --accept-source-agreements
-        Write-WinUtilISOLog "winget output: $result"
+        Write-WinUtilISOLog (Get-WinUtilLocalizedString "winget output: {0}" -Arguments $result)
 
         # The same search as before the install: winget honours a configured scope and package
         # root, so the file does not necessarily land under the per-user package directory
         $oscdimg = Find-WinUtilOscdimg
     } catch {
-        Write-WinUtilISOLog -Level "WARN" -Message "winget not available or install failed: $_"
+        Write-WinUtilISOLog -Level "WARN" -Message (Get-WinUtilLocalizedString "winget not available or install failed: {0}" -Arguments "$_")
     }
 
     if ($oscdimg) {

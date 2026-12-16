@@ -23,7 +23,7 @@ function Invoke-WPFundoall {
 
         for ($i = 0; $i -lt $total; $i++) {
             $tweakLabel = Get-WinUtilTweakDisplayName -Key $Tweaks[$i]
-            Step-WinUtilJob -Status "Undoing $tweakLabel ($($i + 1)/$total)" -Percent ([int](($i / $total) * 100))
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Undoing {0} ({1}/{2})" -Arguments $tweakLabel, ($i + 1), $total) -Percent ([int](($i / $total) * 100))
             Measure-WinUtilStep -Scope "Undo tweaks" -Name $Tweaks[$i] -ScriptBlock {
                 Invoke-WinUtiltweaks $Tweaks[$i] -undo $true
             }

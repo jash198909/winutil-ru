@@ -149,18 +149,19 @@ function Start-WinUtilJob {
     }
 
     if ($blockedBy) {
-        Show-WinUtilMessage -Message "$blockedBy is still running. Wait for it to finish before starting another action." -Title "WinUtil" -Button "OK" -Icon "Warning" | Out-Null
+        Show-WinUtilMessage -Message (Get-WinUtilLocalizedString "{0} is still running. Wait for it to finish before starting another action." -Arguments (Get-WinUtilJobDisplayName -Name $blockedBy)) -Title "WinUtil" -Button "OK" -Icon "Warning" | Out-Null
         return $null
     }
 
-    $label = if ($Description) { $Description } else { $Name }
+    $labelSource = if ($Description) { $Description } else { Get-WinUtilJobDisplayName -Name $Name }
+    $label = Get-WinUtilLocalizedString $labelSource
     try {
         $timingStartIndex = if ($sync.StepTimings) { $sync.StepTimings.Count } else { 0 }
 
         Write-WinUtilLog -Component $Name -Message "$Name job started."
         Invoke-WPFUIThread -Async -ScriptBlock { Update-WinUtilJobQueueUI }
         Write-WinUtilJobBanner -Message $label
-        Step-WinUtilJob -Status "$label..." -Percent 0 -State "Normal" -Overlay "logo"
+        Step-WinUtilJob -Status (Get-WinUtilLocalizedString "{0}..." -Arguments $label) -Percent 0 -State "Normal" -Overlay "logo"
 
         # Tabs with a working view (spinner + live status) swap to it while their
         # jobs run. Adding a new one is a new XAML panel plus one entry here.
@@ -174,7 +175,7 @@ function Start-WinUtilJob {
         }
 
         if ($jobWorkingArea) {
-            Set-WinUtilWorkingView -Area $jobWorkingArea -Working $true -Label "$label..."
+            Set-WinUtilWorkingView -Area $jobWorkingArea -Working $true -Label (Get-WinUtilLocalizedString "{0}..." -Arguments $label)
         }
 
         if ($DisableAppList -and (Test-WinUtilUIAlive)) {
@@ -205,6 +206,7 @@ function Start-WinUtilJob {
         $global:WinUtilJobWarningCount = 0
 
         $jobClock = [System.Diagnostics.Stopwatch]::StartNew()
+        $jobDisplayName = Get-WinUtilJobDisplayName -Name $JobName
         try {
             $body = [scriptblock]::Create($JobBody)
 
@@ -226,16 +228,16 @@ function Start-WinUtilJob {
             $newWarnings = $global:WinUtilJobWarningCount
             if ($newErrors -gt 0) {
                 Write-WinUtilLog -Level "WARN" -Component $JobName -Message "$JobName job finished in $($jobClock.ElapsedMilliseconds) ms with $newErrors error(s)."
-                Write-WinUtilJobBanner -Message "$JobLabel finished with $newErrors error(s)" -Level "ERROR"
-                Step-WinUtilJob -Status "$JobName finished with $newErrors error(s)" -Percent 100 -State "Paused" -Overlay "warning"
+                Write-WinUtilJobBanner -Message (Get-WinUtilLocalizedString "{0} finished with {1} error(s)" -Arguments $JobLabel, $newErrors) -Level "ERROR"
+                Step-WinUtilJob -Status (Get-WinUtilLocalizedString "{0} finished with {1} error(s)" -Arguments $jobDisplayName, $newErrors) -Percent 100 -State "Paused" -Overlay "warning"
             } elseif ($newWarnings -gt 0) {
                 Write-WinUtilLog -Level "WARN" -Component $JobName -Message "$JobName job finished in $($jobClock.ElapsedMilliseconds) ms with $newWarnings warning(s)."
-                Write-WinUtilJobBanner -Message "$JobLabel finished with $newWarnings warning(s)" -Level "WARN"
-                Step-WinUtilJob -Status "$JobName finished with $newWarnings warning(s)" -Percent 100 -State "Paused" -Overlay "warning"
+                Write-WinUtilJobBanner -Message (Get-WinUtilLocalizedString "{0} finished with {1} warning(s)" -Arguments $JobLabel, $newWarnings) -Level "WARN"
+                Step-WinUtilJob -Status (Get-WinUtilLocalizedString "{0} finished with {1} warning(s)" -Arguments $jobDisplayName, $newWarnings) -Percent 100 -State "Paused" -Overlay "warning"
             } else {
                 Write-WinUtilLog -Component $JobName -Message "$JobName job finished in $($jobClock.ElapsedMilliseconds) ms."
-                Write-WinUtilJobBanner -Message "$JobLabel finished"
-                Step-WinUtilJob -Status "$JobName finished" -Percent 100 -State "None" -Overlay "checkmark"
+                Write-WinUtilJobBanner -Message (Get-WinUtilLocalizedString "{0} finished" -Arguments $JobLabel)
+                Step-WinUtilJob -Status (Get-WinUtilLocalizedString "{0} finished" -Arguments $jobDisplayName) -Percent 100 -State "None" -Overlay "checkmark"
             }
         } catch {
             $jobClock.Stop()
@@ -243,8 +245,8 @@ function Start-WinUtilJob {
             # context and stack without counting it twice; unrelated earlier errors do not qualify.
             $errorAlreadyReported = $_.Exception.Data["WinUtilErrorReported"] -eq $true
             Write-WinUtilErrorRecord -ErrorRecord $_ -Component $JobName -Context "$JobName failed after $($jobClock.ElapsedMilliseconds) ms" -DetailOnly:$errorAlreadyReported
-            Write-WinUtilJobBanner -Message "$JobLabel failed: $($_.Exception.Message)" -Level "ERROR"
-            Step-WinUtilJob -Status "$JobName failed" -Percent 100 -State "Error" -Overlay "warning"
+            Write-WinUtilJobBanner -Message (Get-WinUtilLocalizedString "{0} failed: {1}" -Arguments $JobLabel, $_.Exception.Message) -Level "ERROR"
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "{0} failed" -Arguments $jobDisplayName) -Percent 100 -State "Error" -Overlay "warning"
         } finally {
             $jobResult = [pscustomobject]@{
                 Token = $JobToken
@@ -309,8 +311,8 @@ function Start-WinUtilJob {
         try {
             Write-WinUtilErrorRecord -ErrorRecord $scheduleError -Component $Name -Context "Could not schedule $Name"
             $sync.LastJobResult = [pscustomobject]@{ Token = $jobToken; Errors = 1; Warnings = 0 }
-            Write-WinUtilJobBanner -Message "$label could not start" -Level "ERROR"
-            Step-WinUtilJob -Status "$Name could not start" -Percent 100 -State "Error" -Overlay "warning"
+            Write-WinUtilJobBanner -Message (Get-WinUtilLocalizedString "{0} could not start" -Arguments $label) -Level "ERROR"
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "{0} could not start" -Arguments (Get-WinUtilJobDisplayName -Name $Name)) -Percent 100 -State "Error" -Overlay "warning"
         } catch {
             Write-WinUtilLog -Level "WARN" -Component $Name -Message "Could not report that $Name failed to start: $($_.Exception.Message)"
         } finally {

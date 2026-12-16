@@ -96,6 +96,19 @@ function Start-WinUtilUserInterface {
         $xaml.SelectNodes("//*[@Name]") | ForEach-Object {$sync["$("$($psitem.Name)")"] = $sync["Form"].FindName($psitem.Name)}
     }
 
+    # Restore the saved font scale after the controls exist, so the slider and the label show the
+    # same value that was applied on the previous run
+    Measure-WinUtilStep -Scope "UI" -Name "restore font scale" -ScriptBlock {
+        $savedScale = 1.0
+        if ($sync.ContainsKey("preferences") -and $null -ne $sync.preferences -and $null -ne $sync.preferences.fontscale) {
+            $savedScale = Get-WinUtilValidFontScale -ScaleFactor ([double]$sync.preferences.fontscale)
+        }
+        if ($sync.ContainsKey("FontScalingSlider") -and $null -ne $sync["FontScalingSlider"]) {
+            $sync["FontScalingSlider"].Value = $savedScale
+        }
+        Invoke-WinUtilFontScaling -ScaleFactor $savedScale
+    }
+
     $sync.WindowInsetsPending = $false
     $sync.WindowInsetsUpdate = [action]{
         $sync.WindowInsetsPending = $false
@@ -209,7 +222,12 @@ function Start-WinUtilUserInterface {
     })
 
     # add some shortcuts for people that don't like clicking
-    function Invoke-WinUtilFontScaleStep([double]$Step) { $sync.FontScalingSlider.Value = [math]::Max(0.75, [math]::Min(2.0, $sync.FontScalingSlider.Value + $Step)); Invoke-WinUtilFontScaling -ScaleFactor $sync.FontScalingSlider.Value }
+    function Invoke-WinUtilFontScaleStep([double]$Step) {
+        $newScale = Get-WinUtilValidFontScale -ScaleFactor ($sync.FontScalingSlider.Value + $Step)
+        $sync.FontScalingSlider.Value = $newScale
+        Invoke-WinUtilFontScaling -ScaleFactor $newScale
+        Save-WinUtilFontScalePreference -ScaleFactor $newScale
+    }
 
     $commonKeyEvents = {
         if ($sync.ActiveJob) {
@@ -301,7 +319,7 @@ function Start-WinUtilUserInterface {
             # Disable the install tab
             $sync.WPFTab1BT.IsEnabled = $false
             $sync.WPFTab1BT.Opacity = 0.5
-            $sync.WPFTab1BT.ToolTip = "Internet connection required for installing applications."
+            $sync.WPFTab1BT.ToolTip = Get-WinUtilLocalizedString "Internet connection required for installing applications."
 
             # The install action buttons are generated with the Install tab, so
             # Initialize-WinUtilInstallTabControls disables them when that tab is built
@@ -365,18 +383,19 @@ function Start-WinUtilUserInterface {
     })
 
     # Category filter chips. The chip carries its category in Tag, so one handler covers all of them.
+    # Tags follow the active language applications config, which is what entries carry in Category.
     $sync.AppCategoryChips = @(
         @{ Name = "WPFSearchChipAll";             Category = "" }
-        @{ Name = "WPFSearchChipBrowsers";        Category = "Browsers" }
-        @{ Name = "WPFSearchChipCommunications";  Category = "Communications" }
-        @{ Name = "WPFSearchChipDevelopment";     Category = "Development" }
-        @{ Name = "WPFSearchChipDocument";        Category = "Document" }
-        @{ Name = "WPFSearchChipGames";           Category = "Games" }
-        @{ Name = "WPFSearchChipMicrosoftTools";  Category = "Microsoft Tools" }
-        @{ Name = "WPFSearchChipMultimediaTools"; Category = "Multimedia Tools" }
-        @{ Name = "WPFSearchChipProTools";        Category = "Pro Tools" }
-        @{ Name = "WPFSearchChipSelfhostedTools"; Category = "Selfhosted Tools" }
-        @{ Name = "WPFSearchChipUtilities";       Category = "Utilities" }
+        @{ Name = "WPFSearchChipBrowsers";        Category = (Get-WinUtilAppCategoryName "Browsers") }
+        @{ Name = "WPFSearchChipCommunications";  Category = (Get-WinUtilAppCategoryName "Communications") }
+        @{ Name = "WPFSearchChipDevelopment";     Category = (Get-WinUtilAppCategoryName "Development") }
+        @{ Name = "WPFSearchChipDocument";        Category = (Get-WinUtilAppCategoryName "Document") }
+        @{ Name = "WPFSearchChipGames";           Category = (Get-WinUtilAppCategoryName "Games") }
+        @{ Name = "WPFSearchChipMicrosoftTools";  Category = (Get-WinUtilAppCategoryName "Microsoft Tools") }
+        @{ Name = "WPFSearchChipMultimediaTools"; Category = (Get-WinUtilAppCategoryName "Multimedia Tools") }
+        @{ Name = "WPFSearchChipProTools";        Category = (Get-WinUtilAppCategoryName "Pro Tools") }
+        @{ Name = "WPFSearchChipSelfhostedTools"; Category = (Get-WinUtilAppCategoryName "Selfhosted Tools") }
+        @{ Name = "WPFSearchChipUtilities";       Category = (Get-WinUtilAppCategoryName "Utilities") }
     )
     $sync.SelectedAppCategories = [System.Collections.Generic.List[string]]::new()
 
@@ -418,6 +437,19 @@ function Start-WinUtilUserInterface {
         Invoke-WinutilThemeChange -theme "Light"
     })
 
+    # Language switcher. The choice is stored in the registry and applied after a restart.
+    $activeLanguage = Get-WinUtilLanguage
+    $sync["LanguageRuMenuItem"].IsChecked = ($activeLanguage -eq "ru")
+    $sync["LanguageEnMenuItem"].IsChecked = ($activeLanguage -eq "en")
+    $sync["LanguageRuMenuItem"].Add_Click({
+        Invoke-WPFPopup -Action "Hide" -Popups @("Settings")
+        Invoke-WinUtilLanguageChange -Language "ru"
+    })
+    $sync["LanguageEnMenuItem"].Add_Click({
+        Invoke-WPFPopup -Action "Hide" -Popups @("Settings")
+        Invoke-WinUtilLanguageChange -Language "en"
+    })
+
     # A popup that closes on outside clicks also closes on the click that would toggle it, which
     # would then reopen it, so a click straight after a close is that same click
     $sync.JobQueuePopupClosedAt = [DateTime]::MinValue
@@ -447,11 +479,13 @@ function Start-WinUtilUserInterface {
         Invoke-WPFPopup -Action "Hide" -Popups @("Settings")
 
         $authorInfo = @"
-Author   : <a href="https://github.com/ChrisTitusTech">@ChrisTitusTech</a>
-UI       : <a href="https://github.com/MyDrift-user">@MyDrift-user</a>, <a href="https://github.com/Marterich">@Marterich</a>
-Runspace : <a href="https://github.com/DeveloperDurp">@DeveloperDurp</a>, <a href="https://github.com/Marterich">@Marterich</a>
-GitHub   : <a href="https://github.com/ChrisTitusTech/winutil">ChrisTitusTech/winutil</a>
-Version  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sync.version)">$($sync.version)</a>
+$(Get-WinUtilLocalizedString "Author")   : <a href="https://github.com/ChrisTitusTech">@ChrisTitusTech</a>
+$(Get-WinUtilLocalizedString "UI")       : <a href="https://github.com/MyDrift-user">@MyDrift-user</a>, <a href="https://github.com/Marterich">@Marterich</a>
+$(Get-WinUtilLocalizedString "Runspace") : <a href="https://github.com/DeveloperDurp">@DeveloperDurp</a>, <a href="https://github.com/Marterich">@Marterich</a>
+$(Get-WinUtilLocalizedString "GitHub")   : <a href="https://github.com/ChrisTitusTech/winutil">ChrisTitusTech/winutil</a>
+$(Get-WinUtilLocalizedString "Version")  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sync.version)">$($sync.version)</a>
+
+$(Get-WinUtilLocalizedString 'Russian localization: <a href="https://github.com/jash198909/winutil-ru">jash198909/winutil-ru</a> (unofficial fork of Chris Titus Tech WinUtil)')
 "@
         Show-CustomDialog -Title "About" -Message $authorInfo
     })
@@ -462,9 +496,7 @@ Version  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sy
     $sync["SponsorMenuItem"].Add_Click({
         Invoke-WPFPopup -Action "Hide" -Popups @("Settings")
 
-        $authorInfo = @"
-<a href="https://github.com/sponsors/ChrisTitusTech">Current sponsors for ChrisTitusTech:</a>
-"@
+        $authorInfo = Get-WinUtilLocalizedString '<a href="https://github.com/sponsors/ChrisTitusTech">Current sponsors for ChrisTitusTech:</a>'
         $authorInfo += "`n"
         try {
             $sponsors = Invoke-WinUtilSponsors
@@ -472,7 +504,7 @@ Version  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sy
                 $authorInfo += "<a href=`"https://github.com/sponsors/ChrisTitusTech`">$sponsor</a>`n"
             }
         } catch {
-            $authorInfo += "An error occurred while fetching or processing the sponsors: $_`n"
+            $authorInfo += (Get-WinUtilLocalizedString "An error occurred while fetching or processing the sponsors: {0}" -Arguments "$_") + "`n"
         }
         Show-CustomDialog -Title "Sponsors" -Message $authorInfo -EnableScroll $true
     })
@@ -491,11 +523,14 @@ Version  : <a href="https://github.com/ChrisTitusTech/winutil/releases/tag/$($sy
     $sync["FontScalingResetButton"].Add_Click({
         $sync.FontScalingSlider.Value = 1.0
         $sync.FontScalingValue.Text = "100%"
+        Invoke-WinUtilFontScaling -ScaleFactor 1.0
+        Save-WinUtilFontScalePreference -ScaleFactor 1.0
     })
 
     $sync["FontScalingApplyButton"].Add_Click({
         $scaleFactor = $sync.FontScalingSlider.Value
         Invoke-WinUtilFontScaling -ScaleFactor $scaleFactor
+        Save-WinUtilFontScalePreference -ScaleFactor $scaleFactor
         Invoke-WPFPopup -Action "Hide" -Popups @("FontScaling")
     })
 

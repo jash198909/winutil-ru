@@ -335,9 +335,9 @@ function Invoke-WPFUIElements {
                                 $comboBox.SelectedIndex = @($comboBox.Items.Content).IndexOf([string]$comboBox.Tag.State)
                             } catch {
                                 $unknownStateItem = New-Object Windows.Controls.ComboBoxItem
-                                $unknownStateItem.Content = "Custom / Unknown - select a state"
+                                $unknownStateItem.Content = Get-WinUtilLocalizedString "Custom / Unknown - select a state"
                                 $unknownStateItem.IsEnabled = $false
-                                $unknownStateItem.ToolTip = "$($_.Exception.Message) Select one of the supported states to replace these values."
+                                $unknownStateItem.ToolTip = Get-WinUtilLocalizedString "{0} Select one of the supported states to replace these values." -Arguments (Get-WinUtilLocalizedString $_.Exception.Message)
                                 $comboBox.Items.Add($unknownStateItem) | Out-Null
                                 $comboBox.SelectedItem = $unknownStateItem
                                 $comboBox.ToolTip = $unknownStateItem.ToolTip
@@ -364,16 +364,17 @@ function Invoke-WPFUIElements {
                                         Set-WinUtilRegistryComboState -Registry $registry -State $selectedItem.Content
                                         $this.Tag.State = $selectedItem.Content
                                         $this.ToolTip = $null
-                                        $unknownStateItem = @($this.Items) | Where-Object Content -EQ "Custom / Unknown - select a state" | Select-Object -First 1
+                                        $unknownStateLabel = Get-WinUtilLocalizedString "Custom / Unknown - select a state"
+                                        $unknownStateItem = @($this.Items) | Where-Object Content -EQ $unknownStateLabel | Select-Object -First 1
                                         if ($unknownStateItem) {
                                             $this.Items.Remove($unknownStateItem)
                                         }
                                     } catch {
                                         $applyError = $_.Exception.Message
                                         if ([string]::IsNullOrWhiteSpace($applyError)) {
-                                            $applyError = "Unable to apply registry state '$($selectedItem.Content)'."
+                                            $applyError = Get-WinUtilLocalizedString "Unable to apply registry state '{0}'." -Arguments $selectedItem.Content
                                         }
-                                        $previousState = if ($this.Tag.State) { $this.Tag.State } else { "Custom / Unknown - select a state" }
+                                        $previousState = if ($this.Tag.State) { $this.Tag.State } else { Get-WinUtilLocalizedString "Custom / Unknown - select a state" }
                                         $this.SelectedItem = @($this.Items) | Where-Object Content -EQ $previousState | Select-Object -First 1
                                         [System.Windows.MessageBox]::Show(
                                             $applyError,

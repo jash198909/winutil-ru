@@ -22,6 +22,17 @@ CCC::::::::::::C         T:::::::::T            T:::::::::T
 
 Write-WinUtilLog -Message "WinUtil $($sync.version) on PowerShell $($PSVersionTable.PSVersion) ($($PSVersionTable.PSEdition)), $([Environment]::OSVersion.VersionString), process $PID."
 
+# Load the saved interface language and font scale, and activate the matching configs before
+# anything builds a session state or reads the config files
+$null = Initialize-WinUtilLocalization
+if ($sync.Localization.Language -eq "ru") {
+    $russianXaml = Get-Variable -Name inputXMLRu -ErrorAction SilentlyContinue
+    if ($null -ne $russianXaml) {
+        $inputXML = $russianXaml.Value
+    }
+}
+Write-WinUtilLog -Message "Localization loaded: language '$($sync.Localization.Language)', configs '$($sync.configs.Count)'."
+
 # Load the configuration files
 
 $sync.configs.applicationsHashtable = @{}

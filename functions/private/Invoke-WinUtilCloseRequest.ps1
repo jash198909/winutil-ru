@@ -22,8 +22,10 @@ function Invoke-WinUtilCloseRequest {
         [int]$QueuedCount = 0
     )
 
+    $runningJobDisplayName = Get-WinUtilJobDisplayName -Name $RunningJob
+
     if (-not $sync.ActiveJob) {
-        $discard = Show-WinUtilJobCloseMessage -Button "YesNo" -Icon "Warning" -Title "Queued operations" -Message "Nothing is running. $QueuedCount queued operation(s) will be discarded.`n`nClose WinUtil anyway?"
+        $discard = Show-WinUtilJobCloseMessage -Button "YesNo" -Icon "Warning" -Title (Get-WinUtilLocalizedString "Queued operations") -Message (Get-WinUtilLocalizedString "Nothing is running. {0} queued operation(s) will be discarded.`n`nClose WinUtil anyway?" -Arguments $QueuedCount)
         if ("$discard" -ne "Yes") {
             Write-WinUtilLog -Component "UI" -Message "Close cancelled, $QueuedCount operation(s) are still queued."
             return
@@ -43,15 +45,15 @@ function Invoke-WinUtilCloseRequest {
         return
     }
 
-    $queuedNote = if ($QueuedCount -gt 0) { "`n$QueuedCount queued operation(s) will be discarded.`n" } else { "" }
+    $queuedNote = if ($QueuedCount -gt 0) { Get-WinUtilLocalizedString "`n{0} queued operation(s) will be discarded.`n" -Arguments $QueuedCount } else { "" }
 
     # The question carries the meaning rather than naming buttons: Windows labels them in its own
     # language, so "Yes" in the text would not match a button reading "Ja". The stated minute
     # bound is Wait-WinUtilRemainingWork's default, so a user who chooses to wait knows when the
     # stop is requested anyway.
-    $answer = Show-WinUtilJobCloseMessage -Button "YesNoCancel" -Icon "Warning" -Title "$RunningJob is still running" -Message @"
-$RunningJob has not finished yet.
-$queuedNote
+    $closeTemplate = @"
+{0} has not finished yet.
+{1}
 Close the window and let it finish in the console?
 
 WinUtil will exit on its own when the job is done. It waits up to 120
@@ -59,6 +61,7 @@ minutes, then requests that the job stop and exits. If you choose not to
 wait, WinUtil requests a stop and closes now. An installer already running
 may continue until it returns. Cancel keeps WinUtil open.
 "@
+    $answer = Show-WinUtilJobCloseMessage -Button "YesNoCancel" -Icon "Warning" -Title (Get-WinUtilLocalizedString "{0} is still running" -Arguments $runningJobDisplayName) -Message (Get-WinUtilLocalizedString $closeTemplate -Arguments $runningJobDisplayName, $queuedNote)
 
     switch ("$answer") {
         "Yes" {
@@ -67,7 +70,7 @@ may continue until it returns. Cancel keeps WinUtil open.
             $sync.ForceClose = $true
 
             Write-Host ""
-            Write-Host "WinUtil's window is closed. $RunningJob is still running here, and this window will close when it finishes." -ForegroundColor Cyan
+            Write-Host (Get-WinUtilLocalizedString "WinUtil's window is closed. {0} is still running here, and this window will close when it finishes." -Arguments $runningJobDisplayName) -ForegroundColor Cyan
             Write-Host ""
 
             # Posted rather than closed from inside the handler that is already unwinding
@@ -77,7 +80,7 @@ may continue until it returns. Cancel keeps WinUtil open.
             Write-WinUtilLog -Component "UI" -Message "Close requested: stopping $RunningJob."
             # The job ending must not hand its slot to a queued one while the window closes
             $null = Stop-WinUtilQueuedWork
-            Step-WinUtilJob -Status "Stopping $RunningJob" -State "Indeterminate"
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Stopping {0}" -Arguments $runningJobDisplayName) -State "Indeterminate"
             $sync.ForceClose = $true
 
             # Close the window first. The main thread owns pool shutdown after ShowDialog

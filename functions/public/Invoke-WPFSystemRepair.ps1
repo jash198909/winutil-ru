@@ -15,32 +15,32 @@ function Invoke-WPFSystemRepair {
     # outcomes, while 1 from sfc is a failure, and 3010 is a repaired image from DISM only.
     $steps = @(
         @{
-            Label = "Checking the disk for errors"
+            Label = Get-WinUtilLocalizedString "Checking the disk for errors"
             Arguments = "/c chkdsk /scan /perf"
             # 3 is left out: the disk could not be checked, or has errors an online scan cannot
             # fix, and the steps after this one are not worth running on a disk in that state.
             SuccessCodes = @{
-                1 = "errors were found and fixed"
-                2 = "cleanup was performed, or was skipped because /f was not given"
+                1 = Get-WinUtilLocalizedString "errors were found and fixed"
+                2 = Get-WinUtilLocalizedString "cleanup was performed, or was skipped because /f was not given"
             }
         },
         @{
-            Label = "Scanning protected system files"
+            Label = Get-WinUtilLocalizedString "Scanning protected system files"
             Arguments = "/c sfc /scannow"
             SuccessCodes = @{}
         },
         @{
-            Label = "Repairing the Windows image"
+            Label = Get-WinUtilLocalizedString "Repairing the Windows image"
             Arguments = "/c dism /online /cleanup-image /restorehealth"
             SuccessCodes = @{
-                3010 = "a restart is needed for the repair to take effect"
+                3010 = Get-WinUtilLocalizedString "a restart is needed for the repair to take effect"
             }
         }
     )
 
     $completed = 0
     foreach ($step in $steps) {
-        Step-WinUtilJob -Status "$($step.Label) ($($completed + 1)/$($steps.Count))" -Percent ([int](($completed / $steps.Count) * 100))
+        Step-WinUtilJob -Status (Get-WinUtilLocalizedString "{0} ({1}/{2})" -Arguments $step.Label, ($completed + 1), $steps.Count) -Percent ([int](($completed / $steps.Count) * 100))
         Write-WinUtilLog -Component "SystemRepair" -Message $step.Label
         # Start-Process does not throw on a nonzero exit, so without this a failed chkdsk, sfc
         # or dism run would still be reported as a completed repair
@@ -51,9 +51,9 @@ function Invoke-WPFSystemRepair {
             if ($step.SuccessCodes.ContainsKey($exitCode)) {
                 # Start-WinUtilJob records WarningRecord output in both the session log and the
                 # job result, so accepted nonzero outcomes cannot finish with a green checkmark.
-                Write-Warning "$($step.Label) finished: $($step.SuccessCodes[$exitCode])."
+                Write-Warning (Get-WinUtilLocalizedString "{0} finished: {1}." -Arguments $step.Label, $step.SuccessCodes[$exitCode])
             } else {
-                throw "$($step.Label) failed with exit code $exitCode."
+                throw (Get-WinUtilLocalizedString "{0} failed with exit code {1}." -Arguments $step.Label, $exitCode)
             }
         }
 

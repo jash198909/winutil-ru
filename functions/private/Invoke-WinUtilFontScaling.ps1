@@ -5,7 +5,7 @@ function Invoke-WinUtilFontScaling {
         Applies UI and font scaling for accessibility
 
     .PARAMETER ScaleFactor
-        Sets the scaling from 0.75 and 2.0.
+        Sets the scaling from 0.75 to 2.5.
         Default is 1.0 (100% - no scaling)
 
     .EXAMPLE
@@ -18,8 +18,8 @@ function Invoke-WinUtilFontScaling {
     )
 
     # Validate if scale factor is within the range
-    if ($ScaleFactor -lt 0.75 -or $ScaleFactor -gt 2.0) {
-        Write-Warning "Scale factor must be between 0.75 and 2.0. Using 1.0 instead."
+    if ($ScaleFactor -lt 0.75 -or $ScaleFactor -gt 2.5) {
+        Write-Warning "Scale factor must be between 0.75 and 2.5. Using 1.0 instead."
         $ScaleFactor = 1.0
     }
 

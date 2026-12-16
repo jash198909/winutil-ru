@@ -1,0 +1,2169 @@
+{
+    "1password": {
+        "category": "Утилиты",
+        "choco": "1password",
+        "content": "1Password",
+        "description": "1Password — менеджер паролей для безопасного хранения и управления паролями.",
+        "link": "https://1password.com/",
+        "winget": "AgileBits.1Password",
+        "foss": false
+    },
+    "7zip": {
+        "category": "Утилиты",
+        "choco": "7zip",
+        "content": "7-Zip",
+        "description": "7-Zip — бесплатный архиватор с открытым исходным кодом. Поддерживает несколько форматов сжатия и обеспечивает высокую степень сжатия, поэтому популярен для работы с архивами.",
+        "link": "https://www.7-zip.org/",
+        "winget": "7zip.7zip",
+        "foss": true
+    },
+    "abdownloadmanager": {
+        "category": "Утилиты",
+        "choco": "ab-download-manager",
+        "content": "AB Download Manager",
+        "description": "AB Download Manager — менеджер загрузок с открытым исходным кодом: многопоточная загрузка, планирование очереди, ограничение скорости и интеграция с браузером.",
+        "link": "https://abdownloadmanager.com/",
+        "winget": "amir1376.ABDownloadManager",
+        "foss": true
+    },
+    "adobe": {
+        "category": "Документы",
+        "choco": "adobereader",
+        "content": "Adobe Acrobat Reader",
+        "description": "Adobe Acrobat Reader — бесплатная программа для просмотра, печати и комментирования PDF-документов.",
+        "link": "https://www.adobe.com/acrobat/pdf-reader.html",
+        "winget": "Adobe.Acrobat.Reader.64-bit",
+        "foss": false
+    },
+    "advancedip": {
+        "category": "Проф. инструменты",
+        "choco": "advanced-ip-scanner",
+        "content": "Advanced IP Scanner",
+        "description": "Advanced IP Scanner — быстрый и простой сканер сетей. Предназначен для анализа локальных сетей и получения сведений о подключённых устройствах.",
+        "link": "https://www.advanced-ip-scanner.com/",
+        "winget": "Famatech.AdvancedIPScanner",
+        "foss": false
+    },
+    "aimp": {
+        "category": "Мультимедиа",
+        "choco": "aimp",
+        "content": "AIMP (музыкальный проигрыватель)",
+        "description": "AIMP — многофункциональный музыкальный проигрыватель с поддержкой различных аудиоформатов, плейлистов и настраиваемым интерфейсом.",
+        "link": "https://www.aimp.ru/",
+        "winget": "AIMP.AIMP",
+        "foss": false
+    },
+    "angryipscanner": {
+        "category": "Проф. инструменты",
+        "choco": "angryip",
+        "content": "Angry IP Scanner",
+        "description": "Angry IP Scanner — кроссплатформенный сканер сети с открытым исходным кодом. Сканирует IP-адреса и порты, предоставляя сведения о сетевых подключениях.",
+        "link": "https://angryip.org/",
+        "winget": "angryziber.AngryIPScanner",
+        "foss": true
+    },
+    "anydesk": {
+        "category": "Утилиты",
+        "choco": "anydesk",
+        "content": "AnyDesk",
+        "description": "AnyDesk — программа удалённого рабочего стола для удалённого доступа и управления компьютерами. Отличается быстрым подключением и низкой задержкой.",
+        "link": "https://anydesk.com/",
+        "winget": "AnyDesk.AnyDesk",
+        "foss": false
+    },
+    "audacity": {
+        "category": "Мультимедиа",
+        "choco": "audacity",
+        "content": "Audacity",
+        "description": "Audacity — бесплатный аудиоредактор с открытым исходным кодом, известный мощными возможностями записи и редактирования.",
+        "link": "https://www.audacityteam.org/",
+        "winget": "Audacity.Audacity",
+        "foss": true
+    },
+    "autoruns": {
+        "category": "Инструменты Microsoft",
+        "choco": "autoruns",
+        "content": "Autoruns",
+        "description": "Утилита показывает, какие программы настроены на запуск при загрузке системы или входе в систему.",
+        "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
+        "winget": "Microsoft.Sysinternals.Autoruns",
+        "foss": false
+    },
+    "rdcman": {
+        "category": "Инструменты Microsoft",
+        "choco": "rdcman",
+        "content": "RDCMan",
+        "description": "RDCMan управляет несколькими подключениями к удалённому рабочему столу. Полезен для администрирования серверных лабораторий, где требуется регулярный доступ к машинам, например систем автоматического учёта и центров обработки данных.",
+        "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/rdcman",
+        "winget": "Microsoft.Sysinternals.RDCMan",
+        "foss": false
+    },
+    "autohotkey": {
+        "category": "Утилиты",
+        "choco": "autohotkey",
+        "content": "AutoHotkey",
+        "description": "AutoHotkey — язык сценариев для Windows, позволяющий создавать собственные сценарии автоматизации и макросы. Часто используется для автоматизации повторяющихся задач и настройки сочетаний клавиш.",
+        "link": "https://www.autohotkey.com/",
+        "winget": "AutoHotkey.AutoHotkey",
+        "foss": true
+    },
+    "battlenet": {
+        "category": "Игры",
+        "choco": "na",
+        "winget": "Blizzard.BattleNet",
+        "content": "Battle.net",
+        "description": "Battle.net — лаунчер игр, созданных и разработанных Activision Blizzard.",
+        "link": "https://battle.net",
+        "foss": false
+    },
+    "bitwarden": {
+        "category": "Утилиты",
+        "choco": "bitwarden",
+        "content": "Bitwarden",
+        "description": "Bitwarden — решение для управления паролями с открытым исходным кодом. Позволяет хранить пароли в защищённом зашифрованном хранилище, доступном с нескольких устройств.",
+        "link": "https://bitwarden.com/",
+        "winget": "Bitwarden.Bitwarden",
+        "foss": true
+    },
+    "blender": {
+        "category": "Мультимедиа",
+        "choco": "blender",
+        "content": "Blender (3D-графика)",
+        "description": "Blender — мощный набор для создания 3D с открытым исходным кодом: моделирование, скульптурирование, анимация и рендеринг.",
+        "link": "https://www.blender.org/",
+        "winget": "BlenderFoundation.Blender",
+        "foss": true
+    },
+    "brave": {
+        "category": "Браузеры",
+        "choco": "brave",
+        "content": "Brave",
+        "description": "Brave — веб-браузер с упором на конфиденциальность: блокирует рекламу и трекеры, обеспечивая более быстрый и безопасный просмотр.",
+        "link": "https://www.brave.com",
+        "winget": "Brave.Brave",
+        "foss": true
+    },
+    "bruno": {
+        "category": "Разработка",
+        "choco": "bruno",
+        "content": "Bruno",
+        "description": "Bruno — локальный API-клиент, хранящий коллекции в виде обычных текстовых файлов для контроля версий и совместной работы.",
+        "link": "https://www.usebruno.com/",
+        "winget": "Bruno.Bruno",
+        "foss": true
+    },
+    "bulkcrapuninstaller": {
+        "category": "Утилиты",
+        "choco": "bulk-crap-uninstaller",
+        "content": "Bulk Crap Uninstaller",
+        "description": "Bulk Crap Uninstaller — бесплатная утилита удаления программ для Windows с открытым исходным кодом. Помогает удалять ненужные программы и очищать систему, деинсталлируя несколько приложений сразу.",
+        "link": "https://www.bcuninstaller.com/",
+        "winget": "Klocman.BulkCrapUninstaller",
+        "foss": true
+    },
+    "blurautoclicker": {
+        "category": "Утилиты",
+        "choco": "na",
+        "content": "BlurAutoClicker",
+        "description": "Автокликер с несколькими продвинутыми функциями и обычно более высокой производительностью, чем у популярных аналогов.",
+        "link": "https://autoclicker.blur009.com/",
+        "winget": "Blur009.BlurAutoClicker",
+        "foss": true
+    },
+    "calibre": {
+        "category": "Мультимедиа",
+        "choco": "calibre",
+        "content": "Calibre",
+        "description": "Calibre — мощный и простой менеджер, просмотрщик и конвертер электронных книг.",
+        "link": "https://calibre-ebook.com/",
+        "winget": "calibre.calibre",
+        "foss": true
+    },
+    "cemu": {
+        "category": "Игры",
+        "choco": "cemu",
+        "content": "Cemu",
+        "description": "Cemu — экспериментальная программа для эмуляции приложений Wii U на ПК.",
+        "link": "https://cemu.info/",
+        "winget": "Cemu.Cemu",
+        "foss": true
+    },
+    "chatgpt": {
+        "category": "Разработка",
+        "choco": "na",
+        "content": "ChatGPT Desktop",
+        "description": "Официальное приложение ChatGPT для Windows, распространяемое через Microsoft Store.",
+        "link": "https://openai.com/chatgpt/download/",
+        "winget": "msstore:9NT1R1C2HH7J",
+        "foss": false
+    },
+    "chatterino": {
+        "category": "Связь",
+        "choco": "chatterino",
+        "content": "Chatterino",
+        "description": "Chatterino — клиент чата Twitch с чистым и настраиваемым интерфейсом для удобного просмотра трансляций.",
+        "link": "https://www.chatterino.com/",
+        "winget": "ChatterinoTeam.Chatterino",
+        "foss": true
+    },
+    "chrome": {
+        "category": "Браузеры",
+        "choco": "googlechrome",
+        "content": "Chrome",
+        "description": "Google Chrome — популярный веб-браузер, известный скоростью, простотой и тесной интеграцией с сервисами Google.",
+        "link": "https://www.google.com/chrome/",
+        "winget": "Google.Chrome",
+        "foss": false
+    },
+    "chromium": {
+        "category": "Браузеры",
+        "choco": "chromium",
+        "content": "Chromium",
+        "description": "Chromium — проект с открытым исходным кодом, лежащий в основе многих браузеров, включая Chrome.",
+        "link": "https://www.chromium.org/",
+        "winget": "Hibbiki.Chromium",
+        "foss": true
+    },
+    "cinebenchr23": {
+        "category": "Проф. инструменты",
+        "choco": "na",
+        "content": "Cinebench R23",
+        "description": "Cinebench R23 — инструмент тестирования для сравнения производительности рендеринга процессора на разных системах.",
+        "link": "https://www.maxon.net/en/cinebench",
+        "winget": "Maxon.CinebenchR23",
+        "foss": false
+    },
+    "claude": {
+        "category": "Разработка",
+        "choco": "claude",
+        "content": "Claude Desktop",
+        "description": "Настольное приложение Claude от Anthropic для работы с ИИ и общения.",
+        "link": "https://claude.ai/download",
+        "winget": "Anthropic.Claude",
+        "foss": false
+    },
+    "claude-code": {
+        "category": "Разработка",
+        "choco": "claude-code",
+        "content": "Claude Code",
+        "description": "Агентный инструмент разработки Claude от Anthropic для терминальных и IDE-процессов.",
+        "link": "https://code.claude.com/",
+        "winget": "Anthropic.ClaudeCode",
+        "foss": false
+    },
+    "cmake": {
+        "category": "Разработка",
+        "choco": "cmake",
+        "content": "CMake",
+        "description": "CMake — открытое кроссплатформенное семейство инструментов для сборки, тестирования и упаковки программного обеспечения.",
+        "link": "https://cmake.org/",
+        "winget": "Kitware.CMake",
+        "foss": true
+    },
+    "codex": {
+        "category": "Разработка",
+        "choco": "codex",
+        "content": "Codex",
+        "description": "Codex CLI — агент программирования от OpenAI, работающий локально в вашем терминале.",
+        "link": "https://developers.openai.com/codex/cli",
+        "winget": "OpenAI.Codex",
+        "foss": true
+    },
+    "cpuz": {
+        "category": "Проф. инструменты",
+        "choco": "cpu-z",
+        "content": "CPU-Z",
+        "description": "CPU-Z — инструмент мониторинга и диагностики системы для Windows. Предоставляет подробные сведения об аппаратных компонентах компьютера: процессоре, памяти и материнской плате.",
+        "link": "https://www.cpuid.com/softwares/cpu-z.html",
+        "winget": "CPUID.CPU-Z",
+        "foss": false
+    },
+    "crystaldiskinfo": {
+        "category": "Утилиты",
+        "choco": "crystaldiskinfo",
+        "content": "Crystal Disk Info",
+        "description": "Crystal Disk Info — инструмент мониторинга состояния дисков, показывающий статус и производительность жёстких дисков. Помогает заранее выявлять проблемы и следить за здоровьем накопителей.",
+        "link": "https://crystalmark.info/en/software/crystaldiskinfo/",
+        "winget": "CrystalDewWorld.CrystalDiskInfo",
+        "foss": true
+    },
+    "crystaldiskmark": {
+        "category": "Утилиты",
+        "choco": "crystaldiskmark",
+        "content": "Crystal Disk Mark",
+        "description": "Crystal Disk Mark — инструмент тестирования дисков, измеряющий скорость чтения и записи накопителей. Помогает оценить производительность жёстких дисков и SSD.",
+        "link": "https://crystalmark.info/en/software/crystaldiskmark/",
+        "winget": "CrystalDewWorld.CrystalDiskMark",
+        "foss": true
+    },
+    "cursor": {
+        "category": "Разработка",
+        "choco": "cursoride",
+        "content": "Cursor",
+        "description": "Редактор кода на основе ИИ (на базе VS Code) с агентными функциями и встроенной ИИ-помощью для разработки.",
+        "link": "https://cursor.com/",
+        "winget": "Anysphere.Cursor",
+        "foss": false
+    },
+    "ddu": {
+        "category": "Проф. инструменты",
+        "choco": "ddu",
+        "content": "Display Driver Uninstaller",
+        "description": "Display Driver Uninstaller (DDU) — инструмент для полного удаления драйверов видеокарт NVIDIA, AMD и Intel. Полезен при устранении проблем с графическими драйверами.",
+        "link": "https://www.wagnardsoft.com/display-driver-uninstaller-DDU-",
+        "winget": "Wagnardsoft.DisplayDriverUninstaller",
+        "foss": true
+    },
+    "discord": {
+        "category": "Связь",
+        "choco": "discord",
+        "content": "Discord",
+        "description": "Discord — популярная платформа общения с голосовыми, видеозвонками и текстовым чатом; создана для геймеров, но используется множеством сообществ.",
+        "link": "https://discord.com/",
+        "winget": "Discord.Discord",
+        "foss": false
+    },
+    "dismtools": {
+        "category": "Инструменты Microsoft",
+        "choco": "dismtools",
+        "content": "DISMTools",
+        "description": "DISMTools — быстрый настраиваемый графический интерфейс для утилиты DISM с поддержкой образов Windows начиная с Windows 7. Работает с установками на любом диске, поддерживает проекты и позволяет менять настройки: цветовые схемы, язык и версии DISM; использует как встроенный DISM, так и управляемый DISM API.",
+        "link": "https://github.com/CodingWonders/DISMTools",
+        "winget": "CodingWondersSoftware.DISMTools.Stable",
+        "foss": true
+    },
+    "ntlite": {
+        "category": "Инструменты Microsoft",
+        "choco": "ntlite-free",
+        "content": "NTLite",
+        "description": "Интегрируйте обновления и драйверы, автоматизируйте настройку Windows и приложений, ускоряйте развёртывание Windows — и всё будет готово к следующему разу.",
+        "link": "https://ntlite.com",
+        "winget": "Nlitesoft.NTLite",
+        "foss": false
+    },
+    "dorion": {
+        "category": "Связь",
+        "choco": "dorion",
+        "content": "Dorion",
+        "description": "Компактная альтернатива Discord: меньше занимает места, быстрее запускается, поддерживает темы, плагины и многое другое!",
+        "link": "https://spikehd.dev/projects/dorion/",
+        "winget": "SpikeHD.Dorion",
+        "foss": true
+    },
+    "dockerdesktop": {
+        "category": "Разработка",
+        "choco": "docker-desktop",
+        "content": "Docker Desktop",
+        "description": "Docker Desktop предоставляет локальную среду для сборки, запуска и тестирования контейнеризованных приложений в Windows.",
+        "link": "https://www.docker.com/products/docker-desktop/",
+        "winget": "Docker.DockerDesktop",
+        "foss": false
+    },
+    "dotnet6": {
+        "category": "Инструменты Microsoft",
+        "choco": "dotnet-6.0-runtime",
+        "content": ".NET Desktop Runtime 6",
+        "description": ".NET Desktop Runtime 6 — среда выполнения для приложений, разработанных на .NET 6.",
+        "link": "https://dotnet.microsoft.com/download/dotnet/6.0",
+        "winget": "Microsoft.DotNet.DesktopRuntime.6",
+        "foss": true
+    },
+    "dotnet8": {
+        "category": "Инструменты Microsoft",
+        "choco": "dotnet-8.0-runtime",
+        "content": ".NET Desktop Runtime 8",
+        "description": ".NET Desktop Runtime 8 — среда выполнения для приложений, разработанных на .NET 8.",
+        "link": "https://dotnet.microsoft.com/download/dotnet/8.0",
+        "winget": "Microsoft.DotNet.DesktopRuntime.8",
+        "foss": true
+    },
+    "dotnet9": {
+        "category": "Инструменты Microsoft",
+        "choco": "dotnet-9.0-runtime",
+        "content": ".NET Desktop Runtime 9",
+        "description": ".NET Desktop Runtime 9 — среда выполнения для приложений, разработанных на .NET 9.",
+        "link": "https://dotnet.microsoft.com/download/dotnet/9.0",
+        "winget": "Microsoft.DotNet.DesktopRuntime.9",
+        "foss": true
+    },
+    "dotnet10": {
+        "category": "Инструменты Microsoft",
+        "choco": "dotnet-10.0-runtime",
+        "content": ".NET Desktop Runtime 10",
+        "description": ".NET Desktop Runtime 10 — среда выполнения для приложений, разработанных на .NET 10.",
+        "link": "https://dotnet.microsoft.com/download/dotnet/10.0",
+        "winget": "Microsoft.DotNet.DesktopRuntime.10",
+        "foss": true
+    },
+    "dropbox": {
+        "category": "Утилиты",
+        "choco": "dropbox",
+        "content": "Dropbox",
+        "description": "Dropbox — облачный клиент для синхронизации файлов, обмена контентом и доступа к документам на разных устройствах.",
+        "link": "https://www.dropbox.com/desktop",
+        "winget": "Dropbox.Dropbox",
+        "foss": false
+    },
+    "eaapp": {
+        "category": "Игры",
+        "choco": "ea-app",
+        "content": "EA App",
+        "description": "EA App — платформа для доступа к играм Electronic Arts и их запуска.",
+        "link": "https://www.ea.com/ea-app",
+        "winget": "ElectronicArts.EADesktop",
+        "foss": false
+    },
+    "eartrumpet": {
+        "category": "Мультимедиа",
+        "choco": "eartrumpet",
+        "content": "EarTrumpet (звук)",
+        "description": "EarTrumpet — приложение для управления звуком в Windows с простым и интуитивным интерфейсом настройки.",
+        "link": "https://eartrumpet.app/",
+        "winget": "File-New-Project.EarTrumpet",
+        "foss": true
+    },
+    "edge": {
+        "category": "Браузеры",
+        "choco": "microsoft-edge",
+        "content": "Edge",
+        "description": "Microsoft Edge — современный веб-браузер на основе Chromium с упором на производительность, безопасность и интеграцию с сервисами Microsoft.",
+        "link": "https://www.microsoft.com/edge",
+        "winget": "Microsoft.Edge",
+        "foss": false
+    },
+    "es-de": {
+        "category": "Игры",
+        "choco": "",
+        "content": "EmulationStation Desktop Edition",
+        "_comment": "This and emulationstation are two completely different things. ES-DE is your frontend for everything and has its own set of emulators. Emulationstation is a graphical frontend for RetroArch.",
+        "description": "EmulationStation Desktop Edition — оболочка для просмотра и запуска игр из вашей мультиплатформенной коллекции.",
+        "link": "https://es-de.org/",
+        "winget": "ES-DE.EmulationStation-DE",
+        "foss": true
+    },
+    "enteauth": {
+        "category": "Утилиты",
+        "choco": "ente-auth",
+        "content": "Ente Auth",
+        "description": "Ente Auth — бесплатное кроссплатформенное приложение-аутентификатор со сквозным шифрованием.",
+        "link": "https://ente.io/auth/",
+        "winget": "ente-io.auth-desktop",
+        "foss": true
+    },
+    "epicgames": {
+        "category": "Игры",
+        "choco": "epicgameslauncher",
+        "content": "Epic Games Launcher",
+        "description": "Epic Games Launcher — клиент для доступа к играм из Epic Games Store и их запуска.",
+        "link": "https://www.epicgames.com/store/en-US/",
+        "winget": "EpicGames.EpicGamesLauncher",
+        "foss": false
+    },
+    "files": {
+        "category": "Утилиты",
+        "choco": "files",
+        "content": "Files",
+        "description": "Альтернативный файловый менеджер.",
+        "link": "https://files.community",
+        "winget": "FilesCommunity.Files",
+        "foss": true
+    },
+    "fileconverter": {
+        "category": "Мультимедиа",
+        "choco": "file-converter",
+        "content": "File Converter",
+        "description": "File Converter конвертирует и сжимает файлы из контекстного меню Проводника Windows.",
+        "link": "https://file-converter.io/",
+        "winget": "AdrienAllard.FileConverter",
+        "foss": true
+    },
+    "firefox": {
+        "category": "Браузеры",
+        "choco": "firefox",
+        "content": "Firefox",
+        "description": "Mozilla Firefox — веб-браузер с открытым исходным кодом, известный возможностями настройки, функциями приватности и расширениями.",
+        "link": "https://www.mozilla.org/en-US/firefox/new/",
+        "winget": "Mozilla.Firefox",
+        "foss": true
+    },
+    "firefoxesr": {
+        "category": "Браузеры",
+        "choco": "FirefoxESR",
+        "content": "Firefox ESR",
+        "description": "Mozilla Firefox — веб-браузер с открытым исходным кодом, известный возможностями настройки, функциями приватности и расширениями. Firefox ESR (Extended Support Release) получает крупные обновления каждые 42 недели, а мелкие обновления — исправления сбоев, безопасности и политик — по мере необходимости, но не реже раза в четыре недели.",
+        "link": "https://www.mozilla.org/en-US/firefox/enterprise/",
+        "winget": "Mozilla.Firefox.ESR",
+        "foss": true
+    },
+    "floorp": {
+        "category": "Браузеры",
+        "choco": "floorp",
+        "content": "Floorp",
+        "description": "Floorp — веб-браузер с открытым исходным кодом, стремящийся обеспечить простой и быстрый просмотр.",
+        "link": "https://floorp.app/",
+        "winget": "Ablaze.Floorp",
+        "foss": true
+    },
+    "flux": {
+        "category": "Утилиты",
+        "choco": "f.lux",
+        "content": "F.lux",
+        "description": "f.lux корректирует цветовую температуру экрана, снижая утомляемость глаз в ночное время.",
+        "link": "https://justgetflux.com/",
+        "winget": "flux.flux",
+        "foss": false
+    },
+    "foobar": {
+        "category": "Мультимедиа",
+        "choco": "foobar2000",
+        "content": "foobar2000 (музыкальный проигрыватель)",
+        "description": "foobar2000 — настраиваемый и расширяемый музыкальный проигрыватель для Windows с модульным дизайном и продвинутыми функциями.",
+        "link": "https://www.foobar2000.org/",
+        "winget": "PeterPawlowski.foobar2000",
+        "foss": false
+    },
+    "fnm": {
+        "category": "Разработка",
+        "choco": "fnm",
+        "content": "Fast Node Manager",
+        "description": "Fast Node Manager (fnm) — быстрый кроссплатформенный инструмент для установки и переключения версий Node.js.",
+        "link": "https://github.com/Schniz/fnm",
+        "winget": "Schniz.fnm",
+        "foss": true
+    },
+    "foxpdfreader": {
+        "category": "Документы",
+        "choco": "foxitreader",
+        "content": "Foxit PDF Reader",
+        "description": "Foxit PDF Reader — бесплатная программа для просмотра PDF с привычным ленточным интерфейсом.",
+        "link": "https://www.foxit.com/pdf-reader/",
+        "winget": "Foxit.FoxitReader",
+        "foss": false
+    },
+    "geforcenow": {
+        "category": "Игры",
+        "choco": "nvidia-geforce-now",
+        "content": "GeForce NOW",
+        "description": "GeForce NOW — облачный игровой сервис, позволяющий играть в качественные игры для ПК на любом устройстве.",
+        "link": "https://www.nvidia.com/en-us/geforce-now/",
+        "winget": "Nvidia.GeForceNow",
+        "foss": false
+    },
+    "gimp": {
+        "category": "Мультимедиа",
+        "choco": "gimp",
+        "content": "GIMP (редактор изображений)",
+        "description": "GIMP — универсальный растровый графический редактор с открытым исходным кодом для ретуши фото, обработки и композиции изображений.",
+        "link": "https://www.gimp.org/",
+        "winget": "GIMP.GIMP.3",
+        "foss": true
+    },
+    "git": {
+        "category": "Разработка",
+        "choco": "git",
+        "content": "Git",
+        "description": "Git — распределённая система контроля версий, широко используемая для отслеживания изменений исходного кода в разработке.",
+        "link": "https://git-scm.com/",
+        "winget": "Git.Git",
+        "foss": true
+    },
+    "gitextensions": {
+        "category": "Разработка",
+        "choco": "gitextensions",
+        "content": "Git Extensions",
+        "description": "Git Extensions — графический клиент Git для Windows с инструментами управления репозиториями, историей и коммитами.",
+        "link": "https://gitextensions.github.io/",
+        "winget": "GitExtensionsTeam.GitExtensions",
+        "foss": true
+    },
+    "githubcli": {
+        "category": "Разработка",
+        "choco": "gh",
+        "content": "GitHub CLI",
+        "description": "GitHub CLI переносит pull-запросы, задачи, релизы и другие рабочие процессы GitHub в терминал.",
+        "link": "https://cli.github.com/",
+        "winget": "GitHub.cli",
+        "foss": true
+    },
+    "githubdesktop": {
+        "category": "Разработка",
+        "choco": "git;github-desktop",
+        "content": "GitHub Desktop",
+        "description": "GitHub Desktop — визуальный клиент Git, упрощающий совместную работу с репозиториями GitHub благодаря простому интерфейсу.",
+        "link": "https://desktop.github.com/",
+        "winget": "GitHub.GitHubDesktop",
+        "foss": true
+    },
+    "gog": {
+        "category": "Игры",
+        "choco": "goggalaxy",
+        "content": "GOG Galaxy",
+        "description": "GOG Galaxy — игровой клиент с играми без DRM, дополнительным контентом и многим другим.",
+        "link": "https://www.gog.com/galaxy",
+        "winget": "GOG.Galaxy",
+        "foss": false
+    },
+    "golang": {
+        "category": "Разработка",
+        "choco": "golang",
+        "content": "Go",
+        "description": "Go (или Golang) — статически типизированный компилируемый язык программирования, созданный для простоты, надёжности и эффективности.",
+        "link": "https://go.dev/",
+        "winget": "GoLang.Go",
+        "foss": true
+    },
+    "googledrive": {
+        "category": "Утилиты",
+        "choco": "googledrive",
+        "content": "Google Drive",
+        "description": "Синхронизация файлов между устройствами, привязанная к вашему аккаунту Google.",
+        "link": "https://www.google.com/drive/",
+        "winget": "Google.GoogleDrive",
+        "foss": false
+    },
+    "gpuz": {
+        "category": "Проф. инструменты",
+        "choco": "gpu-z",
+        "content": "GPU-Z",
+        "description": "GPU-Z предоставляет подробные сведения о вашей видеокарте и графическом процессоре.",
+        "link": "https://www.techpowerup.com/gpuz/",
+        "winget": "TechPowerUp.GPU-Z",
+        "foss": false
+    },
+    "gsudo": {
+        "category": "Проф. инструменты",
+        "choco": "gsudo",
+        "content": "gsudo",
+        "description": "gsudo — аналог sudo для Windows. Позволяет запускать команды с повышенными правами администратора прямо в текущем окне консоли.",
+        "link": "https://github.com/gerardog/gsudo",
+        "winget": "gerardog.gsudo",
+        "foss": true
+    },
+    "helium": {
+        "category": "Браузеры",
+        "choco": "helium",
+        "content": "Helium",
+        "description": "Приватный, быстрый и честный веб-браузер.",
+        "link": "https://helium.computer",
+        "winget": "ImputNet.Helium",
+        "foss": true
+    },
+    "hugo": {
+        "category": "Разработка",
+        "choco": "hugo-extended",
+        "content": "Hugo",
+        "description": "Самый быстрый в мире фреймворк для создания сайтов.",
+        "link": "https://gohugo.io",
+        "winget": "Hugo.Hugo.Extended",
+        "foss": true
+    },
+    "handbrake": {
+        "category": "Мультимедиа",
+        "choco": "handbrake",
+        "content": "HandBrake",
+        "description": "HandBrake — видеотранскодер с открытым исходным кодом, позволяющий преобразовывать видео практически из любого формата в набор широко поддерживаемых кодеков.",
+        "link": "https://handbrake.fr/",
+        "winget": "HandBrake.HandBrake",
+        "foss": true
+    },
+    "heroiclauncher": {
+        "category": "Игры",
+        "choco": "heroic-games-launcher",
+        "content": "Heroic Games Launcher",
+        "description": "Heroic Games Launcher — альтернативный лаунчер с открытым исходным кодом для Epic Games Store.",
+        "link": "https://heroicgameslauncher.com/",
+        "winget": "HeroicGamesLauncher.HeroicGamesLauncher",
+        "foss": true
+    },
+    "hwinfo": {
+        "category": "Проф. инструменты",
+        "choco": "hwinfo",
+        "content": "HWiNFO",
+        "description": "HWiNFO предоставляет исчерпывающую информацию об оборудовании и диагностику для Windows.",
+        "link": "https://www.hwinfo.com/",
+        "winget": "REALiX.HWiNFO",
+        "foss": false
+    },
+    "hwmonitor": {
+        "category": "Проф. инструменты",
+        "choco": "hwmonitor",
+        "content": "HWMonitor",
+        "description": "HWMonitor — программа мониторинга оборудования, считывающая основные датчики состояния ПК.",
+        "link": "https://www.cpuid.com/softwares/hwmonitor.html",
+        "winget": "CPUID.HWMonitor",
+        "foss": false
+    },
+    "imhex": {
+        "category": "Проф. инструменты",
+        "choco": "imhex",
+        "content": "ImHex",
+        "description": "ImHex — бесплатный hex-редактор с открытым исходным кодом для реверс-инженеров и программистов: собственный язык шаблонов для декодирования двоичных форматов, дизассемблер и инструменты анализа данных.",
+        "link": "https://imhex.werwolv.net/",
+        "winget": "WerWolv.ImHex",
+        "foss": true
+    },
+    "imageglass": {
+        "category": "Мультимедиа",
+        "choco": "imageglass",
+        "content": "ImageGlass (просмотр изображений)",
+        "description": "ImageGlass — универсальный просмотрщик изображений с поддержкой множества форматов и упором на простоту и скорость.",
+        "link": "https://imageglass.org/",
+        "winget": "DuongDieuPhap.ImageGlass",
+        "foss": true
+    },
+    "internetdownloadmanager": {
+        "category": "Утилиты",
+        "choco": "internet-download-manager",
+        "content": "Internet Download Manager",
+        "description": "Internet Download Manager — менеджер загрузок для ускорения, возобновления и планирования скачивания файлов.",
+        "link": "https://www.internetdownloadmanager.com/",
+        "winget": "Tonec.InternetDownloadManager",
+        "foss": false
+    },
+    "irfanview": {
+        "category": "Мультимедиа",
+        "choco": "irfanview",
+        "content": "IrfanView",
+        "description": "IrfanView — лёгкий, быстрый и бесплатный просмотрщик и редактор изображений. Поддерживает множество форматов, пакетную обработку и мощные плагины.",
+        "link": "https://irfanview.com/",
+        "winget": "IrfanSkiljan.IrfanView",
+        "foss": false
+    },
+    "itch": {
+        "category": "Игры",
+        "choco": "itch",
+        "content": "Itch.io",
+        "description": "Itch.io — платформа цифровой дистрибуции инди-игр и творческих проектов.",
+        "link": "https://itch.io/",
+        "winget": "ItchIo.Itch",
+        "foss": true
+    },
+    "itunes": {
+        "category": "Мультимедиа",
+        "choco": "itunes",
+        "content": "iTunes",
+        "description": "iTunes — медиаплеер, медиатека и онлайн-радио, разработанные Apple Inc.",
+        "link": "https://www.apple.com/itunes/",
+        "winget": "Apple.iTunes",
+        "foss": false
+    },
+    "java8": {
+        "category": "Разработка",
+        "choco": "corretto8jdk",
+        "content": "Amazon Corretto 8 (LTS)",
+        "description": "Amazon Corretto — бесплатная кроссплатформенная производственная сборка Open Java Development Kit (OpenJDK).",
+        "link": "https://aws.amazon.com/corretto",
+        "winget": "Amazon.Corretto.8.JDK",
+        "foss": true
+    },
+    "java21": {
+        "category": "Разработка",
+        "choco": "corretto21jdk",
+        "content": "Amazon Corretto 21 (LTS)",
+        "description": "Amazon Corretto — бесплатная кроссплатформенная производственная сборка Open Java Development Kit (OpenJDK).",
+        "link": "https://aws.amazon.com/corretto",
+        "winget": "Amazon.Corretto.21.JDK",
+        "foss": true
+    },
+    "java25": {
+        "category": "Разработка",
+        "choco": "corretto25jdk",
+        "content": "Amazon Corretto 25 (LTS)",
+        "description": "Amazon Corretto — бесплатная кроссплатформенная производственная сборка Open Java Development Kit (OpenJDK).",
+        "link": "https://aws.amazon.com/corretto",
+        "winget": "Amazon.Corretto.25.JDK",
+        "foss": true
+    },
+    "jellyfinmediaplayer": {
+        "category": "Свой хостинг",
+        "choco": "jellyfin-media-player",
+        "content": "Jellyfin Media Player",
+        "description": "Jellyfin Media Player — клиентское приложение для медиасервера Jellyfin, предоставляющее доступ к вашей медиатеке.",
+        "link": "https://jellyfin.org/",
+        "winget": "Jellyfin.JellyfinMediaPlayer",
+        "foss": true
+    },
+    "jellyfinserver": {
+        "category": "Свой хостинг",
+        "choco": "jellyfin",
+        "content": "Jellyfin Server",
+        "description": "Jellyfin Server — медиасервер с открытым исходным кодом для организации и потоковой передачи медиатеки.",
+        "link": "https://jellyfin.org/",
+        "winget": "Jellyfin.Server",
+        "foss": true
+    },
+    "jetbrains": {
+        "category": "Разработка",
+        "choco": "jetbrainstoolbox",
+        "content": "Jetbrains Toolbox",
+        "description": "Jetbrains Toolbox — платформа для простой установки и управления инструментами разработчика JetBrains.",
+        "link": "https://www.jetbrains.com/toolbox/",
+        "winget": "JetBrains.Toolbox",
+        "foss": false
+    },
+    "jpegview": {
+        "category": "Утилиты",
+        "choco": "jpegview",
+        "content": "JPEG View",
+        "description": "JPEGView — лёгкий, быстрый и гибко настраиваемый просмотрщик и редактор изображений JPEG, BMP, PNG, WEBP, TGA, GIF, JXL, HEIC, HEIF, AVIF и TIFF с минималистичным интерфейсом.",
+        "link": "https://github.com/sylikc/jpegview",
+        "winget": "sylikc.JPEGView",
+        "foss": true
+    },
+    "joplin": {
+        "category": "Документы",
+        "choco": "joplin",
+        "content": "Joplin",
+        "description": "Joplin — приложение для заметок и списков дел с открытым исходным кодом и возможностью синхронизации.",
+        "link": "https://joplinapp.org/",
+        "winget": "Joplin.Joplin",
+        "foss": true
+    },
+    "keepassxc": {
+        "category": "Утилиты",
+        "choco": "keepassxc",
+        "content": "KeePassXC",
+        "description": "KeePassXC — современный, надёжный менеджер паролей с открытым исходным кодом для хранения и управления самой важной информацией. Работает в Windows, macOS и Linux. KeePassXC создан для пользователей с очень высокими требованиями к безопасному управлению личными данными. Он сохраняет логины, пароли, URL-адреса, вложения и заметки в зашифрованном файле без подключения к сети, который можно хранить где угодно, включая частные и публичные облачные сервисы. Для удобства идентификации и управления записям можно задавать собственные названия и значки, а также сортировать их по настраиваемым группам. Встроенный поиск с расширенными шаблонами позволяет легко находить любую запись в базе. Настраиваемый быстрый генератор паролей создаёт пароли из любых символов или легко запоминающиеся фразы.",
+        "link": "https://keepassxc.org/",
+        "winget": "KeePassXCTeam.KeePassXC",
+        "foss": true
+    },
+    "klite": {
+        "category": "Мультимедиа",
+        "choco": "k-litecodecpack-standard",
+        "content": "K-Lite Codec Standard",
+        "description": "K-Lite Codec Pack Standard — набор аудио- и видеокодеков и связанных инструментов, обеспечивающий необходимые компоненты для воспроизведения медиа.",
+        "link": "https://www.codecguide.com/",
+        "winget": "CodecGuide.K-LiteCodecPack.Standard",
+        "foss": false
+    },
+    "kodi": {
+        "category": "Свой хостинг",
+        "choco": "kodi",
+        "content": "Kodi Media Center",
+        "description": "Kodi — медиацентр с открытым исходным кодом для воспроизведения и просмотра видео, музыки, подкастов и других медиафайлов.",
+        "link": "https://kodi.tv/",
+        "winget": "XBMCFoundation.Kodi",
+        "foss": true
+    },
+    "krita": {
+        "category": "Мультимедиа",
+        "choco": "krita",
+        "content": "Krita (редактор изображений)",
+        "description": "Krita — мощное приложение для рисования с открытым исходным кодом. Создано для концепт-художников, иллюстраторов, художников по текстурам и матовой живописи, а также индустрии VFX.",
+        "link": "https://krita.org/en/features/",
+        "winget": "KDE.Krita",
+        "foss": true
+    },
+    "lazygit": {
+        "category": "Разработка",
+        "choco": "lazygit",
+        "content": "Lazygit",
+        "description": "Простой терминальный интерфейс для команд git.",
+        "link": "https://github.com/jesseduffield/lazygit/",
+        "winget": "JesseDuffield.lazygit",
+        "foss": true
+    },
+    "libreoffice": {
+        "category": "Документы",
+        "choco": "libreoffice-fresh",
+        "content": "LibreOffice",
+        "description": "LibreOffice — мощный бесплатный офисный пакет, совместимый с другими популярными офисными пакетами.",
+        "link": "https://www.libreoffice.org/",
+        "winget": "TheDocumentFoundation.LibreOffice",
+        "foss": true
+    },
+    "librewolf": {
+        "category": "Браузеры",
+        "choco": "librewolf",
+        "content": "LibreWolf",
+        "description": "LibreWolf — веб-браузер с упором на приватность на основе Firefox, с дополнительными улучшениями приватности и безопасности.",
+        "link": "https://librewolf.net/",
+        "winget": "LibreWolf.LibreWolf",
+        "foss": true
+    },
+    "localsend": {
+        "category": "Свой хостинг",
+        "choco": "localsend.install",
+        "content": "LocalSend",
+        "description": "Открытая кроссплатформенная альтернатива AirDrop.",
+        "link": "https://localsend.org/",
+        "winget": "LocalSend.LocalSend",
+        "foss": true
+    },
+    "mpc-qt": {
+        "category": "Мультимедиа",
+        "choco": "mpc-qt",
+        "content": "mpc-qt",
+        "description": "Media Player Classic Qute Theater",
+        "link": "https://mpc-qt.github.io",
+        "winget": "mpc-qt.mpc-qt",
+        "foss": true
+    },
+    "mpv": {
+        "category": "Мультимедиа",
+        "content": "mpv",
+        "description": "mpv — бесплатный кроссплатформенный медиаплеер с открытым исходным кодом, поддерживающий множество медиаформатов, кодеков и типов субтитров.",
+        "link": "https://mpv.io/",
+        "winget": "shinchiro.mpv",
+        "foss": true
+    },
+    "matrix": {
+        "category": "Связь",
+        "choco": "element-desktop",
+        "content": "Element",
+        "description": "Element — клиент для Matrix, открытой сети для безопасного децентрализованного общения.",
+        "link": "https://element.io/",
+        "winget": "Element.Element",
+        "foss": true
+    },
+    "minitoolpartitionwizard": {
+        "category": "Утилиты",
+        "choco": "partitionwizard",
+        "content": "MiniTool Partition Wizard",
+        "description": "Комплексный бесплатный менеджер разделов, выполняющий продвинутые операции, недоступные в Windows: объединение разделов, конвертацию файловых систем и организацию места на диске.",
+        "link": "https://www.partitionwizard.com/",
+        "winget": "MiniTool.PartitionWizard.Free",
+        "foss": false
+    },
+    "modrinth": {
+        "category": "Игры",
+        "choco": "modrinth-app",
+        "content": "Modrinth App",
+        "description": "Modrinth App — настольное приложение для управления модами и модпаками Minecraft.",
+        "link": "https://modrinth.com/app",
+        "winget": "Modrinth.ModrinthApp",
+        "foss": true
+    },
+    "moonlight": {
+        "category": "Свой хостинг",
+        "choco": "moonlight-qt",
+        "content": "Moonlight (клиент GameStream)",
+        "description": "Moonlight/GameStream Client позволяет транслировать игры с ПК на другие устройства по локальной сети.",
+        "link": "https://moonlight-stream.org/",
+        "winget": "MoonlightGameStreamingProject.Moonlight",
+        "foss": true
+    },
+    "mpchc": {
+        "category": "Мультимедиа",
+        "choco": "mpc-hc-clsid2",
+        "content": "Media Player Classic - Home Cinema",
+        "description": "Media Player Classic - Home Cinema (MPC-HC) — бесплатный видеоплеер и аудиоплеер для Windows с открытым исходным кодом. Основан на оригинальном проекте Guliverkli и содержит множество дополнительных функций и исправлений ошибок.",
+        "link": "https://mpc-hc.org/",
+        "winget": "clsid2.mpc-hc",
+        "foss": true
+    },
+    "msedgeredirect": {
+        "category": "Утилиты",
+        "choco": "msedgeredirect",
+        "content": "MSEdgeRedirect",
+        "description": "Инструмент для перенаправления новостей, поиска, виджетов, погоды и другого в браузер по умолчанию.",
+        "link": "https://github.com/rcmaehl/MSEdgeRedirect",
+        "winget": "rcmaehl.MSEdgeRedirect",
+        "foss": true
+    },
+    "msiafterburner": {
+        "category": "Проф. инструменты",
+        "choco": "msiafterburner",
+        "content": "MSI Afterburner",
+        "description": "MSI Afterburner — утилита разгона видеокарт с продвинутыми функциями.",
+        "link": "https://www.msi.com/Landing/afterburner",
+        "winget": "Guru3D.Afterburner",
+        "foss": false
+    },
+    "mullvadvpn": {
+        "category": "Проф. инструменты",
+        "choco": "mullvad-app",
+        "content": "Mullvad VPN",
+        "description": "Клиент VPN для сервиса Mullvad VPN.",
+        "link": "https://mullvad.net/",
+        "winget": "MullvadVPN.MullvadVPN",
+        "foss": true
+    },
+    "mullvadbrowser": {
+        "category": "Браузеры",
+        "choco": "na",
+        "content": "Mullvad Browser",
+        "description": "Mullvad Browser — веб-браузер с упором на приватность, разработанный совместно с Tor Project.",
+        "link": "https://mullvad.net/browser",
+        "winget": "MullvadVPN.MullvadBrowser",
+        "foss": true
+    },
+    "nomacs": {
+        "category": "Мультимедиа",
+        "choco": "nomacs",
+        "content": "nomacs",
+        "description": "nomacs — бесплатный кроссплатформенный просмотрщик изображений с открытым исходным кодом. Поддерживает все распространённые форматы, включая RAW и .psd.",
+        "link": "https://nomacs.org/",
+        "winget": "nomacs.nomacs",
+        "foss": true
+    },
+    "nanazip": {
+        "category": "Утилиты",
+        "choco": "nanazip",
+        "content": "NanaZip",
+        "description": "NanaZip — быстрый и эффективный инструмент сжатия и распаковки файлов.",
+        "link": "https://nanazip.org",
+        "winget": "M2Team.NanaZip",
+        "foss": true
+    },
+    "netbird": {
+        "category": "Свой хостинг",
+        "choco": "netbird",
+        "content": "NetBird",
+        "description": "NetBird — открытая альтернатива TailScale, которую можно подключить к собственному серверу.",
+        "link": "https://netbird.io/",
+        "winget": "Netbird.Netbird",
+        "foss": true
+    },
+    "tailscale": {
+        "category": "Проф. инструменты",
+        "choco": "tailscale",
+        "content": "Tailscale",
+        "description": "Клиент Tailscale позволяет подключить все устройства через WireGuard® без лишних хлопот — достаточно установить приложение и войти.",
+        "link": "https://tailscale.com/",
+        "winget": "Tailscale.Tailscale",
+        "foss": false
+    },
+    "naps2": {
+        "category": "Документы",
+        "choco": "naps2",
+        "content": "NAPS2 (сканирование)",
+        "description": "NAPS2 — приложение для сканирования документов, упрощающее создание электронных документов.",
+        "link": "https://www.naps2.com/",
+        "winget": "Cyanfish.NAPS2",
+        "foss": true
+    },
+    "neovim": {
+        "category": "Разработка",
+        "choco": "neovim",
+        "content": "Neovim",
+        "description": "Neovim — расширяемый текстовый редактор, улучшенная версия оригинального Vim.",
+        "link": "https://neovim.io/",
+        "winget": "Neovim.Neovim",
+        "foss": true
+    },
+    "nextclouddesktop": {
+        "category": "Свой хостинг",
+        "choco": "nextcloud-client",
+        "content": "Nextcloud Desktop",
+        "description": "Nextcloud Desktop — официальный настольный клиент платформы синхронизации и обмена файлами Nextcloud.",
+        "link": "https://nextcloud.com/install/#install-clients",
+        "winget": "Nextcloud.NextcloudDesktop",
+        "foss": true
+    },
+    "nmap": {
+        "category": "Проф. инструменты",
+        "choco": "nmap",
+        "content": "Nmap",
+        "description": "Nmap (Network Mapper) — инструмент с открытым исходным кодом для исследования сетей и аудита безопасности. Обнаруживает устройства в сети и предоставляет сведения об их портах и службах.",
+        "link": "https://nmap.org/",
+        "winget": "Insecure.Nmap",
+        "foss": true
+    },
+    "nodejs": {
+        "category": "Разработка",
+        "choco": "nodejs",
+        "content": "NodeJS",
+        "description": "NodeJS — среда выполнения JavaScript на движке Chrome V8 для создания серверных и сетевых приложений.",
+        "link": "https://nodejs.org/",
+        "winget": "OpenJS.NodeJS",
+        "foss": true
+    },
+    "nodejslts": {
+        "category": "Разработка",
+        "choco": "nodejs-lts",
+        "content": "NodeJS LTS",
+        "description": "NodeJS LTS предоставляет версии с долгосрочной поддержкой для стабильной и надёжной серверной разработки на JavaScript.",
+        "link": "https://nodejs.org/",
+        "winget": "OpenJS.NodeJS.LTS",
+        "foss": true
+    },
+    "pnpm": {
+        "category": "Разработка",
+        "content": "pnpm",
+        "description": "pnpm — быстрый и экономный по дисковому пространству менеджер пакетов для JavaScript и Node.js.",
+        "link": "https://pnpm.io/",
+        "winget": "pnpm.pnpm",
+        "foss": true
+    },
+    "notepadplus": {
+        "category": "Разработка",
+        "choco": "notepadplusplus",
+        "content": "Notepad++",
+        "description": "Notepad++ — бесплатный редактор кода с открытым исходным кодом и замена Блокноту с поддержкой множества языков.",
+        "link": "https://notepad-plus-plus.org/",
+        "winget": "Notepad++.Notepad++",
+        "foss": true
+    },
+    "nuget": {
+        "category": "Инструменты Microsoft",
+        "choco": "nuget.commandline",
+        "content": "NuGet",
+        "description": "NuGet — менеджер пакетов для .NET, позволяющий разработчикам управлять библиотеками в своих .NET-приложениях и делиться ими.",
+        "link": "https://www.nuget.org/",
+        "winget": "Microsoft.NuGet",
+        "foss": true
+    },
+    "nvclean": {
+        "category": "Утилиты",
+        "choco": "na",
+        "content": "NVCleanstall",
+        "description": "NVCleanstall — инструмент для настройки установки драйверов NVIDIA, дающий опытным пользователям больше контроля над процессом.",
+        "link": "https://www.techpowerup.com/nvcleanstall/",
+        "winget": "TechPowerUp.NVCleanstall",
+        "foss": false
+    },
+    "obs": {
+        "category": "Мультимедиа",
+        "choco": "obs-studio",
+        "content": "OBS Studio",
+        "description": "OBS Studio — бесплатная программа с открытым исходным кодом для записи видео и прямых трансляций. Поддерживает захват и микширование видео и звука в реальном времени, поэтому популярна среди создателей контента.",
+        "link": "https://obsproject.com/",
+        "winget": "OBSProject.OBSStudio",
+        "foss": true
+    },
+    "obsidian": {
+        "category": "Документы",
+        "choco": "obsidian",
+        "content": "Obsidian",
+        "description": "Obsidian — мощное приложение для заметок и управления знаниями.",
+        "link": "https://obsidian.md/",
+        "winget": "Obsidian.Obsidian",
+        "foss": false
+    },
+    "okular": {
+        "category": "Документы",
+        "choco": "okular",
+        "content": "Okular",
+        "description": "Okular — универсальный просмотрщик документов с продвинутыми функциями.",
+        "link": "https://okular.kde.org/",
+        "winget": "KDE.Okular",
+        "foss": true
+    },
+    "onedrive": {
+        "category": "Инструменты Microsoft",
+        "choco": "onedrive",
+        "content": "OneDrive",
+        "description": "OneDrive — облачное хранилище от Microsoft для безопасного хранения и обмена файлами между устройствами.",
+        "link": "https://onedrive.live.com/",
+        "winget": "Microsoft.OneDrive",
+        "foss": false
+    },
+    "onlyoffice": {
+        "category": "Документы",
+        "choco": "onlyoffice",
+        "content": "ONLYOFFICE Desktop",
+        "description": "ONLYOFFICE Desktop — полнофункциональный офисный пакет для редактирования документов и совместной работы.",
+        "link": "https://www.onlyoffice.com/desktop.aspx",
+        "winget": "ONLYOFFICE.DesktopEditors",
+        "foss": true
+    },
+    "OPAutoClicker": {
+        "category": "Утилиты",
+        "choco": "autoclicker",
+        "content": "OPAutoClicker",
+        "description": "Полноценный автокликер с двумя режимами: по текущему положению курсора или в заранее заданной точке.",
+        "link": "https://www.opautoclicker.com",
+        "winget": "OPAutoClicker.OPAutoClicker",
+        "foss": false
+    },
+    "opencode": {
+        "category": "Разработка",
+        "choco": "opencode",
+        "content": "OpenCode",
+        "description": "OpenCode — открытый ИИ-агент для программирования, созданный для терминала. Не зависит от конкретного провайдера и поддерживает локальные и облачные ИИ-модели.",
+        "link": "https://opencode.ai/",
+        "winget": "Anomaly.OpenCode",
+        "foss": true
+    },
+    "openrgb": {
+        "category": "Утилиты",
+        "choco": "openrgb",
+        "content": "OpenRGB",
+        "description": "OpenRGB — программа с открытым исходным кодом для управления RGB-подсветкой различных компонентов и периферии.",
+        "link": "https://openrgb.org/",
+        "winget": "OpenRGB.OpenRGB",
+        "foss": true
+    },
+    "OpenVPN": {
+        "category": "Проф. инструменты",
+        "choco": "openvpn-connect",
+        "content": "OpenVPN Connect",
+        "description": "OpenVPN Connect — VPN-клиент для безопасного подключения к VPN-серверу. Обеспечивает защищённое шифрованное соединение для приватности в сети.",
+        "link": "https://openvpn.net/",
+        "winget": "OpenVPNTechnologies.OpenVPNConnect",
+        "foss": false
+    },
+    "OVirtualBox": {
+        "category": "Утилиты",
+        "choco": "virtualbox",
+        "content": "Oracle VirtualBox",
+        "description": "Oracle VirtualBox — мощный бесплатный инструмент виртуализации с открытым исходным кодом для архитектур x86 и AMD64/Intel64.",
+        "link": "https://www.virtualbox.org/",
+        "winget": "Oracle.VirtualBox",
+        "foss": true
+    },
+    "policyplus": {
+        "category": "Утилиты",
+        "choco": "na",
+        "content": "Policy Plus",
+        "description": "Локальный редактор групповых политик и не только — для всех редакций Windows.",
+        "link": "https://github.com/Fleex255/PolicyPlus",
+        "winget": "Fleex255.PolicyPlus",
+        "foss": true
+    },
+    "processexplorer": {
+        "category": "Инструменты Microsoft",
+        "choco": "procexp",
+        "content": "Process Explorer",
+        "description": "Process Explorer — диспетчер задач и монитор системы.",
+        "link": "https://learn.microsoft.com/sysinternals/downloads/process-explorer",
+        "winget": "Microsoft.Sysinternals.ProcessExplorer",
+        "foss": false
+    },
+    "Paintdotnet": {
+        "category": "Мультимедиа",
+        "choco": "paint.net",
+        "content": "Paint.NET",
+        "description": "Paint.NET — бесплатная программа для редактирования изображений и фото в Windows с интуитивным интерфейсом и множеством мощных инструментов.",
+        "link": "https://www.getpaint.net/",
+        "winget": "dotPDN.PaintDotNet",
+        "foss": false
+    },
+    "parsec": {
+        "category": "Утилиты",
+        "choco": "parsec",
+        "content": "Parsec",
+        "description": "Parsec — приложение для удалённого рабочего стола с малой задержкой и высоким качеством для совместной работы и игр с разных устройств.",
+        "link": "https://parsec.app/",
+        "winget": "Parsec.Parsec",
+        "foss": false
+    },
+    "peazip": {
+        "category": "Утилиты",
+        "choco": "peazip",
+        "content": "PeaZip",
+        "description": "PeaZip — бесплатный архиватор с открытым исходным кодом, поддерживающий множество форматов архивов и функции шифрования.",
+        "link": "https://peazip.github.io/",
+        "winget": "Giorgiotani.Peazip",
+        "foss": true
+    },
+    "pdf-xchange": {
+        "category": "Документы",
+        "choco": "pdfxchangeeditor",
+        "content": "PDF-XChange Editor",
+        "description": "Комплексный пакет и редактор для Windows для создания, просмотра, редактирования, аннотирования и подписания PDF-файлов.",
+        "link": "https://www.pdf-xchange.com/",
+        "winget": "TrackerSoftware.PDF-XChangeEditor",
+        "foss": false
+    },
+    "pdf24creator": {
+        "category": "Документы",
+        "choco": "pdf24",
+        "content": "PDF24 Creator",
+        "description": "Бесплатные и простые в использовании онлайн- и настольные инструменты для работы с PDF, повышающие продуктивность.",
+        "link": "https://tools.pdf24.org/en/creator",
+        "winget": "geeksoftwareGmbH.PDF24Creator",
+        "foss": false
+    },
+    "pdfgear": {
+        "category": "Документы",
+        "choco": "pdfgear",
+        "content": "PDFgear",
+        "description": "PDFgear — полнофункциональное ПО для работы с PDF для Windows, macOS и мобильных устройств, полностью бесплатное.",
+        "link": "https://www.pdfgear.com/",
+        "winget": "PDFgear.PDFgear",
+        "foss": false
+    },
+    "pdfsam": {
+        "category": "Документы",
+        "choco": "pdfsam",
+        "content": "PDFsam Basic",
+        "description": "PDFsam Basic — бесплатный инструмент с открытым исходным кодом для разделения, объединения и поворота PDF-файлов.",
+        "link": "https://pdfsam.org/",
+        "winget": "PDFsam.PDFsam",
+        "foss": true
+    },
+    "playnite": {
+        "category": "Игры",
+        "choco": "playnite",
+        "content": "Playnite",
+        "description": "Playnite — менеджер библиотеки видеоигр с открытым исходным кодом с простой целью: единый интерфейс для всех ваших игр.",
+        "link": "https://playnite.link/",
+        "winget": "Playnite.Playnite",
+        "foss": true
+    },
+    "plex": {
+        "category": "Свой хостинг",
+        "choco": "plexmediaserver",
+        "content": "Plex Media Server",
+        "description": "Plex Media Server — медиасервер для организации и потоковой передачи медиатеки. Поддерживает различные форматы и предлагает множество функций.",
+        "link": "https://www.plex.tv/your-media/",
+        "winget": "Plex.PlexMediaServer",
+        "foss": false
+    },
+    "plexdesktop": {
+        "category": "Свой хостинг",
+        "choco": "plex",
+        "content": "Plex Desktop",
+        "description": "Plex Desktop для Windows — клиентская часть для Plex Media Server.",
+        "link": "https://www.plex.tv",
+        "winget": "Plex.Plex",
+        "foss": false
+    },
+    "posh": {
+        "category": "Разработка",
+        "choco": "oh-my-posh",
+        "content": "Oh My Posh (подсказка)",
+        "description": "Oh My Posh — кроссплатформенный движок тем приглашения командной строки для любой оболочки.",
+        "link": "https://ohmyposh.dev/",
+        "winget": "JanDeDobbeleer.OhMyPosh",
+        "foss": true
+    },
+    "postman": {
+        "category": "Разработка",
+        "choco": "postman",
+        "content": "Postman",
+        "description": "Postman — платформа и настольный клиент для проектирования, тестирования, документирования API и совместной работы.",
+        "link": "https://www.postman.com/downloads/",
+        "winget": "Postman.Postman",
+        "foss": false
+    },
+    "powershell": {
+        "category": "Инструменты Microsoft",
+        "choco": "powershell-core",
+        "content": "PowerShell",
+        "description": "PowerShell — платформа автоматизации и язык сценариев для системных администраторов с мощными возможностями командной строки.",
+        "link": "https://github.com/PowerShell/PowerShell",
+        "winget": "Microsoft.PowerShell",
+        "foss": true
+    },
+    "powertoys": {
+        "category": "Инструменты Microsoft",
+        "choco": "powertoys",
+        "content": "PowerToys",
+        "description": "PowerToys — набор утилит для продвинутых пользователей, повышающих продуктивность: FancyZones, PowerRename и другие.",
+        "link": "https://github.com/microsoft/PowerToys",
+        "winget": "Microsoft.PowerToys",
+        "foss": true
+    },
+    "prismlauncher": {
+        "category": "Игры",
+        "choco": "prismlauncher",
+        "content": "Prism Launcher",
+        "description": "Prism Launcher — лаунчер Minecraft с открытым исходным кодом для управления несколькими экземплярами, аккаунтами и модами.",
+        "link": "https://prismlauncher.org/",
+        "winget": "PrismLauncher.PrismLauncher",
+        "foss": true
+    },
+    "processlasso": {
+        "category": "Утилиты",
+        "choco": "plasso",
+        "content": "Process Lasso",
+        "description": "Process Lasso — инструмент оптимизации и автоматизации системы, повышающий отзывчивость и стабильность за счёт настройки приоритетов процессов и привязки к ядрам ЦП.",
+        "link": "https://bitsum.com/",
+        "winget": "BitSum.ProcessLasso",
+        "foss": false
+    },
+    "protonauth": {
+        "category": "Утилиты",
+        "choco": "protonauth",
+        "content": "Proton Authenticator",
+        "description": "2FA-приложение от Proton для безопасной синхронизации и резервного копирования кодов двухфакторной аутентификации.",
+        "link": "https://proton.me/authenticator",
+        "winget": "Proton.ProtonAuthenticator",
+        "foss": true
+    },
+    "protonmail": {
+        "category": "Связь",
+        "choco": "protonmail",
+        "content": "Proton Mail",
+        "description": "Proton Mail — почтовый сервис Proton со сквозным шифрованием и защитой конфиденциальности по принципу нулевого доступа.",
+        "link": "https://proton.me/mail",
+        "winget": "Proton.ProtonMail",
+        "foss": true
+    },
+    "protondrive": {
+        "category": "Утилиты",
+        "choco": "protondrive",
+        "content": "Proton Drive",
+        "description": "Proton Drive — швейцарское хранилище файлов со сквозным шифрованием для защиты ваших данных.",
+        "link": "https://proton.me/drive",
+        "winget": "Proton.ProtonDrive",
+        "foss": true
+    },
+    "protonpass": {
+        "category": "Утилиты",
+        "choco": "protonpass",
+        "content": "Proton Pass",
+        "description": "Proton Pass — облачный менеджер паролей со сквозным шифрованием и уникальными псевдонимами электронной почты.",
+        "link": "https://proton.me/pass",
+        "winget": "Proton.ProtonPass",
+        "foss": true
+    },
+    "protonvpn": {
+        "category": "Проф. инструменты",
+        "choco": "protonvpn",
+        "content": "Proton VPN",
+        "description": "Proton VPN — VPN-сервис без журналов, защищающий приватность в сети: Secure Core, Tor over VPN и другие функции.",
+        "link": "https://protonvpn.com/",
+        "winget": "Proton.ProtonVPN",
+        "foss": true
+    },
+    "processmonitor": {
+        "category": "Инструменты Microsoft",
+        "choco": "procmon",
+        "content": "Process Monitor",
+        "description": "SysInternals Process Monitor — продвинутый инструмент мониторинга, показывающий активность файловой системы, реестра и процессов в реальном времени.",
+        "link": "https://docs.microsoft.com/en-us/sysinternals/downloads/procmon",
+        "winget": "Microsoft.Sysinternals.ProcessMonitor",
+        "foss": false
+    },
+    "pstools": {
+        "category": "Инструменты Microsoft",
+        "choco": "pstools",
+        "content": "PsTools",
+        "description": "Microsoft Sysinternals PsTools — набор утилит для управления локальными и удалёнными системами Windows и мониторинга процессов. PsExec может запускать процессы от имени SYSTEM при наличии локальных прав администратора.",
+        "link": "https://learn.microsoft.com/en-us/sysinternals/downloads/pstools",
+        "winget": "Microsoft.Sysinternals.PsTools",
+        "foss": false
+    },
+    "putty": {
+        "category": "Проф. инструменты",
+        "choco": "putty",
+        "content": "PuTTY",
+        "description": "PuTTY — бесплатный эмулятор терминала, последовательная консоль и программа передачи файлов по сети с открытым исходным кодом. Поддерживает SSH, Telnet, SCP и другие протоколы.",
+        "link": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+        "winget": "PuTTY.PuTTY",
+        "foss": true
+    },
+    "python3": {
+        "category": "Разработка",
+        "choco": "python",
+        "content": "Python3",
+        "description": "Python — универсальный язык программирования для веб-разработки, анализа данных, искусственного интеллекта и многого другого.",
+        "link": "https://www.python.org/",
+        "winget": "Python.Python.3.14",
+        "foss": true
+    },
+    "qbittorrent": {
+        "category": "Утилиты",
+        "choco": "qbittorrent",
+        "content": "qBittorrent",
+        "description": "qBittorrent — бесплатный BitTorrent-клиент с открытым исходным кодом, стремящийся быть функциональной и лёгкой альтернативой другим торрент-клиентам.",
+        "link": "https://www.qbittorrent.org/",
+        "winget": "qBittorrent.qBittorrent",
+        "foss": true
+    },
+    "qownnotes": {
+        "category": "Документы",
+        "choco": "qownnotes",
+        "content": "QOwnNotes",
+        "description": "QOwnNotes — бесплатное приложение для заметок с открытым исходным кодом и интеграцией с Nextcloud/ownCloud.",
+        "link": "https://www.qownnotes.org/",
+        "winget": "pbek.QOwnNotes",
+        "foss": true
+    },
+    "qtox": {
+        "category": "Связь",
+        "choco": "qtox",
+        "content": "QTox",
+        "description": "QTox — бесплатное приложение для обмена сообщениями с открытым исходным кодом, в основе которого лежат приватность и безопасность пользователя.",
+        "link": "https://qtox.github.io/",
+        "winget": "Tox.qTox",
+        "foss": true
+    },
+    "revo": {
+        "category": "Утилиты",
+        "choco": "revo-uninstaller",
+        "content": "Revo Uninstaller",
+        "description": "Revo Uninstaller — продвинутая утилита удаления, помогающая избавиться от ненужного ПО и очистить систему.",
+        "link": "https://www.revouninstaller.com/",
+        "winget": "RevoUninstaller.RevoUninstaller",
+        "foss": false
+    },
+    "WiseProgramUninstaller": {
+        "category": "Утилиты",
+        "choco": "na",
+        "content": "Wise Program Uninstaller (WiseCleaner)",
+        "description": "Wise Program Uninstaller — идеальное решение для удаления программ Windows: позволяет быстро и полностью удалять приложения благодаря простому и дружелюбному интерфейсу.",
+        "link": "https://www.wisecleaner.com/wise-program-uninstaller.html",
+        "winget": "WiseCleaner.WiseProgramUninstaller",
+        "foss": false
+    },
+    "rufus": {
+        "category": "Проф. инструменты",
+        "choco": "rufus",
+        "content": "Rufus Imager",
+        "description": "Rufus — утилита для форматирования и создания загрузочных USB-накопителей (флешек и карт памяти).",
+        "link": "https://rufus.ie/",
+        "winget": "Rufus.Rufus",
+        "foss": true
+    },
+    "rustlang": {
+        "category": "Разработка",
+        "choco": "rust",
+        "content": "Rust",
+        "description": "Rust — язык программирования, созданный для безопасности и производительности, с особым упором на системное программирование.",
+        "link": "https://www.rust-lang.org/",
+        "winget": "Rustlang.Rust.MSVC",
+        "foss": true
+    },
+    "sdio": {
+        "category": "Утилиты",
+        "choco": "sdio",
+        "content": "Snappy Driver Installer Origin",
+        "description": "Snappy Driver Installer Origin — бесплатный инструмент обновления драйверов с открытым исходным кодом и огромной базой драйверов для Windows.",
+        "link": "https://www.glenn.delahoy.com/snappy-driver-installer-origin/",
+        "winget": "GlennDelahoy.SnappyDriverInstallerOrigin",
+        "foss": true
+    },
+    "sharex": {
+        "category": "Мультимедиа",
+        "choco": "sharex",
+        "content": "ShareX (снимки экрана)",
+        "description": "ShareX — бесплатный инструмент захвата экрана и обмена файлами с открытым исходным кодом. Поддерживает разные способы захвата и продвинутые функции редактирования и отправки снимков.",
+        "link": "https://getsharex.com/",
+        "winget": "ShareX.ShareX",
+        "foss": true
+    },
+    "nilesoftShell": {
+        "category": "Утилиты",
+        "choco": "nilesoft-shell",
+        "content": "Nilesoft Shell",
+        "description": "Shell — расширенный инструмент контекстного меню, добавляющий функциональность и возможности настройки в меню Windows.",
+        "link": "https://nilesoft.org/",
+        "winget": "Nilesoft.Shell",
+        "foss": true
+    },
+    "systeminformer": {
+        "category": "Проф. инструменты",
+        "choco": "systeminformer",
+        "content": "System Informer",
+        "description": "Бесплатный мощный многоцелевой инструмент для мониторинга системных ресурсов, отладки ПО и обнаружения вредоносных программ.",
+        "link": "https://systeminformer.com/",
+        "winget": "WinsiderSS.SystemInformer",
+        "foss": true
+    },
+    "signal": {
+        "category": "Связь",
+        "choco": "signal",
+        "content": "Signal",
+        "description": "Signal — приложение для обмена сообщениями с упором на приватность и сквозным шифрованием для безопасного общения.",
+        "link": "https://signal.org/",
+        "winget": "OpenWhisperSystems.Signal",
+        "foss": true
+    },
+    "signalrgb": {
+        "category": "Утилиты",
+        "choco": "na",
+        "content": "SignalRGB",
+        "description": "SignalRGB позволяет управлять любимыми RGB-устройствами и синхронизировать их в одном бесплатном приложении.",
+        "link": "https://www.signalrgb.com/",
+        "winget": "WhirlwindFX.SignalRgb",
+        "foss": false
+    },
+    "simplenote": {
+        "category": "Документы",
+        "choco": "simplenote",
+        "content": "Simplenote",
+        "description": "Simplenote — простой способ хранить заметки, списки, идеи и многое другое.",
+        "link": "https://simplenote.com/",
+        "winget": "Automattic.Simplenote",
+        "foss": true
+    },
+    "simplewall": {
+        "category": "Проф. инструменты",
+        "choco": "simplewall",
+        "content": "Simplewall",
+        "description": "Simplewall — бесплатный межсетевой экран для Windows с открытым исходным кодом. Позволяет контролировать и управлять входящим и исходящим сетевым трафиком приложений.",
+        "link": "https://github.com/henrypp/simplewall",
+        "winget": "Henry++.simplewall",
+        "foss": true
+    },
+    "slack": {
+        "category": "Связь",
+        "choco": "slack",
+        "content": "Slack",
+        "description": "Slack — центр совместной работы, объединяющий команды и упрощающий общение через каналы, сообщения и обмен файлами.",
+        "link": "https://slack.com/",
+        "winget": "SlackTechnologies.Slack",
+        "foss": false
+    },
+    "startallback": {
+        "category": "Утилиты",
+        "choco": "StartAllBack",
+        "content": "StartAllBack",
+        "description": "StartAllBack восстанавливает и улучшает поведение панели задач, меню «Пуск», Проводника и оболочки Windows.",
+        "link": "https://www.startallback.com/",
+        "winget": "StartIsBack.StartAllBack",
+        "foss": false
+    },
+    "starship": {
+        "category": "Разработка",
+        "choco": "starship",
+        "content": "Starship (подсказка оболочки)",
+        "description": "Starship — быстрая настраиваемая кроссплатформенная подсказка для PowerShell и других оболочек.",
+        "link": "https://starship.rs/",
+        "winget": "Starship.Starship",
+        "foss": true
+    },
+    "steam": {
+        "category": "Игры",
+        "choco": "steam-client",
+        "content": "Steam",
+        "description": "Steam — платформа цифровой дистрибуции для покупки и запуска видеоигр: сетевая игра, видеотрансляции и другое.",
+        "link": "https://store.steampowered.com/about/",
+        "winget": "Valve.Steam",
+        "foss": false
+    },
+    "roblox": {
+        "category": "Игры",
+        "choco": "na",
+        "content": "Roblox",
+        "description": "Roblox — платформа и система создания игр, позволяющая пользователям создавать игры и играть в игры сообщества.",
+        "link": "https://www.roblox.com/",
+        "winget": "Roblox.Roblox",
+        "foss": false
+    },
+    "sublimetext": {
+        "category": "Разработка",
+        "choco": "sublimetext4",
+        "content": "Sublime Text",
+        "description": "Sublime Text — продвинутый текстовый редактор для кода, разметки и текста.",
+        "link": "https://www.sublimetext.com/",
+        "winget": "SublimeHQ.SublimeText.4",
+        "foss": false
+    },
+    "sumatra": {
+        "category": "Документы",
+        "choco": "sumatrapdf",
+        "content": "Sumatra PDF",
+        "description": "Sumatra PDF — лёгкий и быстрый просмотрщик PDF с минималистичным дизайном.",
+        "link": "https://www.sumatrapdfreader.org/free-pdf-reader.html",
+        "winget": "SumatraPDF.SumatraPDF",
+        "foss": true
+    },
+    "sunshine": {
+        "category": "Свой хостинг",
+        "choco": "sunshine",
+        "content": "Sunshine (сервер GameStream)",
+        "description": "Sunshine — GameStream-сервер, позволяющий удалённо играть в ПК-игры на Android-устройствах с потоковой передачей и низкой задержкой.",
+        "link": "https://app.lizardbyte.dev/Sunshine/",
+        "winget": "LizardByte.Sunshine",
+        "foss": true
+    },
+    "synctrayzor": {
+        "category": "Свой хостинг",
+        "choco": "synctrayzor",
+        "content": "SyncTrayzor",
+        "description": "SyncTrayzor — утилита для системного трея Windows, объединяющая и оборачивающая Syncthing, чтобы тот работал как нативное приложение для удобного управления и мониторинга синхронизации файлов.",
+        "link": "https://github.com/GermanCoding/SyncTrayzor",
+        "winget": "GermanCoding.SyncTrayzor",
+        "foss": true
+    },
+    "syncthing": {
+        "category": "Свой хостинг",
+        "choco": "syncthing",
+        "content": "Syncthing (CLI / веб-интерфейс)",
+        "description": "Syncthing — децентрализованный одноранговый инструмент синхронизации файлов, который безопасно передаёт файлы напрямую между устройствами без облачных серверов и управляется через локальный веб-интерфейс.",
+        "link": "https://syncthing.net/",
+        "winget": "Syncthing.Syncthing",
+        "foss": true
+    },
+    "tcpview": {
+        "category": "Инструменты Microsoft",
+        "choco": "tcpview",
+        "content": "TCPView",
+        "description": "SysInternals TCPView — инструмент сетевого мониторинга, отображающий подробный список всех TCP- и UDP-эндпоинтов вашей системы.",
+        "link": "https://docs.microsoft.com/en-us/sysinternals/downloads/tcpview",
+        "winget": "Microsoft.Sysinternals.TCPView",
+        "foss": false
+    },
+    "teams": {
+        "category": "Связь",
+        "choco": "microsoft-teams",
+        "content": "Teams",
+        "description": "Microsoft Teams — платформа совместной работы с интеграцией с Office 365: чаты, видеоконференции, обмен файлами и другое.",
+        "link": "https://www.microsoft.com/en-us/microsoft-teams/group-chat-software",
+        "winget": "Microsoft.Teams",
+        "foss": false
+    },
+    "teamviewer": {
+        "category": "Утилиты",
+        "choco": "teamviewer",
+        "content": "TeamViewer",
+        "description": "TeamViewer — популярное ПО для удалённого доступа и поддержки, позволяющее подключаться к удалённым устройствам и управлять ими.",
+        "link": "https://www.teamviewer.com/",
+        "winget": "TeamViewer.TeamViewer",
+        "foss": false
+    },
+    "teamspeak3": {
+        "category": "Связь",
+        "choco": "teamspeak",
+        "content": "TeamSpeak 3",
+        "description": "TEAMSPEAK. ТВОЯ КОМАНДА. ТВОИ ПРАВИЛА. Кристально чистый звук для общения с товарищами на любой платформе, военная защита, работа без задержек и непревзойдённая надёжность.",
+        "link": "https://www.teamspeak.com/",
+        "winget": "TeamSpeakSystems.TeamSpeakClient",
+        "foss": false
+    },
+    "teamspeak6": {
+        "category": "Связь",
+        "choco": "na",
+        "content": "TeamSpeak 6",
+        "description": "TEAMSPEAK. ТВОЯ КОМАНДА. ТВОИ ПРАВИЛА. Кристально чистый звук для общения с товарищами на любой платформе, военная защита, работа без задержек и непревзойдённая надёжность.",
+        "link": "https://www.teamspeak.com/",
+        "winget": "TeamSpeakSystems.TeamSpeakClient.Beta.6",
+        "foss": false
+    },
+    "telegram": {
+        "category": "Связь",
+        "choco": "telegram",
+        "content": "Telegram",
+        "description": "Telegram — облачный мессенджер, известный безопасностью, скоростью и простотой.",
+        "link": "https://telegram.org/",
+        "winget": "Telegram.TelegramDesktop",
+        "foss": true
+    },
+    "terminal": {
+        "category": "Инструменты Microsoft",
+        "choco": "microsoft-windows-terminal",
+        "content": "Windows Terminal",
+        "description": "Windows Terminal — современное, быстрое и эффективное терминальное приложение для работы в командной строке с поддержкой вкладок, панелей и многого другого.",
+        "link": "https://aka.ms/terminal",
+        "winget": "Microsoft.WindowsTerminal",
+        "foss": true
+    },
+    "thunderbird": {
+        "category": "Связь",
+        "choco": "thunderbird",
+        "content": "Thunderbird",
+        "description": "Mozilla Thunderbird — бесплатный почтовый, новостной и чат-клиент с открытым исходным кодом и продвинутыми функциями.",
+        "link": "https://www.thunderbird.net/",
+        "winget": "Mozilla.Thunderbird",
+        "foss": true
+    },
+    "betterbird": {
+        "category": "Связь",
+        "choco": "betterbird",
+        "content": "Betterbird",
+        "description": "Betterbird — форк Mozilla Thunderbird с дополнительными функциями и исправлениями.",
+        "link": "https://www.betterbird.eu/",
+        "winget": "Betterbird.Betterbird",
+        "foss": true
+    },
+    "tor": {
+        "category": "Браузеры",
+        "choco": "tor-browser",
+        "content": "Tor Browser",
+        "description": "Tor Browser предназначен для анонимного просмотра веба и использует сеть Tor для защиты приватности и безопасности пользователя.",
+        "link": "https://www.torproject.org/",
+        "winget": "TorProject.TorBrowser",
+        "foss": true
+    },
+    "totalcommander": {
+        "category": "Утилиты",
+        "choco": "TotalCommander",
+        "content": "Total Commander",
+        "description": "Total Commander — файловый менеджер для Windows с мощным и интуитивным интерфейсом.",
+        "link": "https://www.ghisler.com/",
+        "winget": "Ghisler.TotalCommander",
+        "foss": false
+    },
+    "treesize": {
+        "category": "Утилиты",
+        "choco": "treesizefree",
+        "content": "TreeSize Free",
+        "description": "TreeSize Free — менеджер дискового пространства для анализа и наглядной визуализации занятого места на дисках.",
+        "link": "https://www.jam-software.com/treesize_free/",
+        "winget": "JAMSoftware.TreeSize.Free",
+        "foss": false
+    },
+    "ttaskbar": {
+        "category": "Утилиты",
+        "choco": "translucenttb",
+        "content": "TranslucentTB",
+        "description": "TranslucentTB — инструмент для настройки прозрачности панели задач Windows.",
+        "link": "https://translucenttb.github.io",
+        "winget": "CharlesMilette.TranslucentTB",
+        "foss": true
+    },
+    "ubisoft": {
+        "category": "Игры",
+        "choco": "ubisoft-connect",
+        "content": "Ubisoft Connect",
+        "description": "Ubisoft Connect — сервис цифровой дистрибуции и онлайн-игр Ubisoft с доступом к играм и сервисам компании.",
+        "link": "https://ubisoftconnect.com/",
+        "winget": "Ubisoft.Connect",
+        "foss": false
+    },
+    "ungoogled": {
+        "category": "Браузеры",
+        "choco": "ungoogled-chromium",
+        "content": "Ungoogled Chromium",
+        "description": "Ungoogled Chromium — версия Chromium без интеграции с Google для повышенной приватности и контроля.",
+        "link": "https://github.com/Eloston/ungoogled-chromium",
+        "winget": "eloston.ungoogled-chromium",
+        "foss": true
+    },
+    "unity": {
+        "category": "Разработка",
+        "choco": "unity-hub",
+        "content": "Unity Game Engine",
+        "description": "Unity — мощная платформа разработки игр для создания 2D-, 3D-, AR- и VR-игр.",
+        "link": "https://unity.com/",
+        "winget": "Unity.UnityHub",
+        "foss": false
+    },
+    "vagrant": {
+        "category": "Разработка",
+        "choco": "vagrant",
+        "content": "Vagrant",
+        "description": "Vagrant создаёт и управляет воспроизводимыми средами разработки на виртуальных машинах из декларативной конфигурации.",
+        "link": "https://developer.hashicorp.com/vagrant",
+        "winget": "Hashicorp.Vagrant",
+        "foss": false
+    },
+    "everything": {
+        "category": "Утилиты",
+        "choco": "everything",
+        "content": "Everything",
+        "description": "Everything — поисковая система, мгновенно находящая файлы и папки по имени в Windows. В отличие от поиска Windows, Everything изначально показывает все файлы и папки на компьютере (отсюда и название). Введите фильтр, чтобы ограничить отображаемый список.",
+        "link": "https://www.voidtools.com/",
+        "winget": "voidtools.Everything",
+        "foss": false
+    },
+    "vc2015_32": {
+        "category": "Инструменты Microsoft",
+        "choco": "vcredist2015",
+        "content": "Visual C++ 2015-2022 32-bit",
+        "description": "Распространяемый пакет Visual C++ 2015-2022 (32-бит) устанавливает компоненты среды выполнения библиотек Visual C++, необходимые для работы 32-битных приложений.",
+        "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads",
+        "winget": "Microsoft.VCRedist.2015+.x86",
+        "foss": false
+    },
+    "vc2015_64": {
+        "category": "Инструменты Microsoft",
+        "choco": "vcredist2015",
+        "content": "Visual C++ 2015-2022 64-bit",
+        "description": "Распространяемый пакет Visual C++ 2015-2022 (64-бит) устанавливает компоненты среды выполнения библиотек Visual C++, необходимые для работы 64-битных приложений.",
+        "link": "https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads",
+        "winget": "Microsoft.VCRedist.2015+.x64",
+        "foss": false
+    },
+    "ventoy": {
+        "category": "Проф. инструменты",
+        "choco": "ventoy",
+        "content": "Ventoy",
+        "description": "Ventoy — инструмент с открытым исходным кодом для создания загрузочных USB-накопителей. Поддерживает несколько ISO-образов на одном накопителе, что делает его универсальным решением для установки операционных систем.",
+        "link": "https://www.ventoy.net/",
+        "winget": "Ventoy.Ventoy",
+        "foss": true
+    },
+    "vesktop": {
+        "category": "Связь",
+        "choco": "na",
+        "content": "Vesktop",
+        "description": "Кроссплатформенное настольное приложение на Electron для более быстрого и отзывчивого Discord с предустановленным Vencord.",
+        "link": "https://vesktop.dev",
+        "winget": "Vencord.Vesktop",
+        "foss": true
+    },
+    "viber": {
+        "category": "Связь",
+        "choco": "viber",
+        "content": "Viber",
+        "description": "Viber — бесплатное приложение для сообщений и звонков: групповые чаты, видеозвонки и другое.",
+        "link": "https://www.viber.com/",
+        "winget": "Rakuten.Viber",
+        "foss": false
+    },
+    "visualstudio2022": {
+        "category": "Разработка",
+        "choco": "visualstudio2022community",
+        "content": "Visual Studio 2022",
+        "description": "Visual Studio 2022 — интегрированная среда разработки (IDE) для создания, отладки и развёртывания приложений.",
+        "link": "https://visualstudio.microsoft.com/",
+        "winget": "Microsoft.VisualStudio.2022.Community",
+        "foss": false
+    },
+    "visualstudio2026": {
+        "category": "Разработка",
+        "choco": "visualstudio2026community",
+        "content": "Visual Studio 2026",
+        "description": "Visual Studio 2026 — интегрированная среда разработки (IDE) для создания, отладки и развёртывания приложений.",
+        "link": "https://visualstudio.microsoft.com/",
+        "winget": "Microsoft.VisualStudio.Community",
+        "foss": false
+    },
+    "vivaldi": {
+        "category": "Браузеры",
+        "choco": "vivaldi",
+        "content": "Vivaldi",
+        "description": "Vivaldi — гибко настраиваемый веб-браузер с упором на персонализацию и продуктивность.",
+        "link": "https://vivaldi.com/",
+        "winget": "Vivaldi.Vivaldi",
+        "foss": false
+    },
+    "vlc": {
+        "category": "Мультимедиа",
+        "choco": "vlc",
+        "content": "VLC (видеоплеер)",
+        "description": "VLC Media Player — бесплатный медиаплеер с открытым исходным кодом, поддерживающий широкий спектр аудио- и видеоформатов. Известен универсальностью и кроссплатформенностью.",
+        "link": "https://www.videolan.org/vlc/",
+        "winget": "VideoLAN.VLC",
+        "foss": true
+    },
+    "vrdesktopstreamer": {
+        "category": "Игры",
+        "choco": "na",
+        "content": "Virtual Desktop Streamer",
+        "description": "Virtual Desktop Streamer — инструмент для трансляции изображения рабочего стола на VR-устройства.",
+        "link": "https://www.vrdesktop.net/",
+        "winget": "VirtualDesktop.Streamer",
+        "foss": false
+    },
+    "vscode": {
+        "category": "Разработка",
+        "choco": "vscode",
+        "content": "VS Code",
+        "description": "Visual Studio Code — бесплатный редактор кода с открытым исходным кодом и поддержкой множества языков программирования.",
+        "link": "https://code.visualstudio.com/",
+        "winget": "Microsoft.VisualStudioCode",
+        "foss": true
+    },
+    "vscodium": {
+        "category": "Разработка",
+        "choco": "vscodium",
+        "content": "VS Codium",
+        "description": "VSCodium — управляемая сообществом свободно лицензируемая сборка двоичных файлов VS Code от Microsoft.",
+        "link": "https://vscodium.com/",
+        "winget": "VSCodium.VSCodium",
+        "foss": true
+    },
+    "waterfox": {
+        "category": "Браузеры",
+        "choco": "waterfox",
+        "content": "Waterfox",
+        "description": "Waterfox — быстрый веб-браузер с упором на приватность на основе Firefox, созданный для сохранения свободы выбора и приватности пользователя.",
+        "link": "https://www.waterfox.net/",
+        "winget": "Waterfox.Waterfox",
+        "foss": true
+    },
+    "whatsapp": {
+        "category": "Связь",
+        "choco": "na",
+        "content": "WhatsApp Desktop",
+        "description": "WhatsApp Desktop — официальное настольное приложение для обмена сообщениями для Windows от Meta, распространяемое через Microsoft Store.",
+        "link": "https://www.whatsapp.com/download",
+        "winget": "msstore:9NKSQGP7F2NH",
+        "foss": false
+    },
+    "windirstat": {
+        "category": "Утилиты",
+        "choco": "windirstat",
+        "content": "WinDirStat",
+        "description": "WinDirStat — программа для просмотра статистики использования диска и очистки в Windows.",
+        "link": "https://windirstat.net/",
+        "winget": "WinDirStat.WinDirStat",
+        "foss": true
+    },
+    "wingetui": {
+        "category": "Утилиты",
+        "choco": "wingetui",
+        "content": "UniGetUI",
+        "description": "UniGetUI — графический интерфейс для WinGet, Chocolatey и других консольных менеджеров пакетов Windows.",
+        "link": "https://devolutions.net/unigetui/",
+        "winget": "Devolutions.UniGetUI",
+        "foss": true
+    },
+    "winrar": {
+        "category": "Утилиты",
+        "choco": "winrar",
+        "content": "WinRAR",
+        "description": "WinRAR — мощный архиватор для создания, управления и распаковки сжатых файлов.",
+        "link": "https://www.win-rar.com/",
+        "winget": "RARLab.WinRAR",
+        "foss": false
+    },
+    "winscp": {
+        "category": "Проф. инструменты",
+        "choco": "winscp",
+        "content": "WinSCP",
+        "description": "WinSCP — популярный SFTP-, FTP- и SCP-клиент для Windows с открытым исходным кодом для безопасной передачи файлов между локальным и удалённым компьютером.",
+        "link": "https://winscp.net/",
+        "winget": "WinSCP.WinSCP",
+        "foss": true
+    },
+    "wireguard": {
+        "category": "Проф. инструменты",
+        "choco": "wireguard",
+        "content": "WireGuard",
+        "description": "WireGuard — быстрый и современный протокол VPN (виртуальной частной сети). Стремится быть проще и эффективнее других VPN-протоколов, обеспечивая безопасные и надёжные соединения.",
+        "link": "https://www.wireguard.com/",
+        "winget": "WireGuard.WireGuard",
+        "foss": true
+    },
+    "wireshark": {
+        "category": "Проф. инструменты",
+        "choco": "wireshark",
+        "content": "Wireshark",
+        "description": "Wireshark — широко используемый анализатор сетевых протоколов с открытым исходным кодом. Позволяет захватывать и анализировать сетевой трафик в реальном времени, предоставляя подробные сведения о сетевой активности.",
+        "link": "https://www.wireshark.org/",
+        "winget": "WiresharkFoundation.Wireshark",
+        "foss": true
+    },
+    "wiztree": {
+        "category": "Утилиты",
+        "choco": "wiztree",
+        "content": "WizTree",
+        "description": "WizTree — быстрый анализатор дискового пространства, помогающий быстро находить файлы и папки, занимающие больше всего места на диске.",
+        "link": "https://wiztreefree.com/",
+        "winget": "AntibodySoftware.WizTree",
+        "foss": false
+    },
+    "xeheditor": {
+        "category": "Утилиты",
+        "choco": "HxD",
+        "content": "HxD Hex Editor",
+        "description": "HxD — бесплатный hex-редактор для редактирования, просмотра, поиска и анализа двоичных файлов.",
+        "link": "https://mh-nexus.de/en/hxd/",
+        "winget": "MHNexus.HxD",
+        "foss": false
+    },
+    "xournal": {
+        "category": "Документы",
+        "choco": "xournalplusplus",
+        "content": "Xournal++",
+        "description": "Xournal++ — программа для рукописных заметок с открытым исходным кодом и возможностями аннотирования PDF.",
+        "link": "https://xournalpp.github.io/",
+        "winget": "Xournal++.Xournal++",
+        "foss": true
+    },
+    "yarn": {
+        "category": "Разработка",
+        "choco": "yarn",
+        "content": "Yarn",
+        "description": "Yarn — быстрый, надёжный и безопасный менеджер зависимостей для проектов на JavaScript.",
+        "link": "https://yarnpkg.com/",
+        "winget": "Yarn.Yarn",
+        "foss": true
+    },
+    "zoom": {
+        "category": "Связь",
+        "choco": "zoom",
+        "content": "Zoom",
+        "description": "Zoom — популярный сервис видеоконференций и веб-конференций для онлайн-встреч, вебинаров и совместных проектов.",
+        "link": "https://zoom.us/",
+        "winget": "Zoom.Zoom",
+        "foss": false
+    },
+    "uv": {
+        "category": "Разработка",
+        "choco": "uv",
+        "content": "uv",
+        "description": "uv — быстрый менеджер пакетов и проектов Python, написанный на Rust.",
+        "link": "https://docs.astral.sh/uv/getting-started/installation/",
+        "winget": "astral-sh.uv",
+        "foss": true
+    },
+    "tightvnc": {
+        "category": "Утилиты",
+        "choco": "TightVNC",
+        "content": "TightVNC",
+        "description": "TightVNC — бесплатное ПО удалённого рабочего стола с открытым исходным кодом для доступа к компьютеру и управления им по сети. Благодаря интуитивному интерфейсу вы взаимодействуете с удалённым экраном, как будто сидите перед ним: открываете файлы, запускаете приложения и выполняете другие действия почти как при физическом присутствии.",
+        "link": "https://www.tightvnc.com/",
+        "winget": "GlavSoft.TightVNC",
+        "foss": true
+    },
+    "glazewm": {
+        "category": "Утилиты",
+        "choco": "glazewm",
+        "content": "GlazeWM",
+        "description": "GlazeWM — тайловый оконный менеджер для Windows, вдохновлённый i3 и Polybar.",
+        "link": "https://github.com/glzr-io/glazewm",
+        "winget": "glzr-io.glazewm",
+        "foss": true
+    },
+    "Overwolf": {
+        "category": "Игры",
+        "content": "CurseForge",
+        "description": "CurseForge — настольное приложение для управления модами и модпаками для многих игр, работающее на платформе Overwolf.",
+        "link": "https://www.overwolf.com/app/overwolf-curseforge",
+        "winget": "Overwolf.CurseForge",
+        "foss": false
+    },
+    "OFGB": {
+        "category": "Утилиты",
+        "choco": "ofgb",
+        "content": "OFGB (Oh Frick Go Back)",
+        "description": "Графическая утилита для удаления рекламы из разных мест Windows 11.",
+        "link": "https://github.com/xM4ddy/OFGB",
+        "winget": "xM4ddy.OFGB",
+        "foss": true
+    },
+    "ZenBrowser": {
+        "category": "Браузеры",
+        "choco": "na",
+        "content": "Zen Browser",
+        "description": "Современный веб-браузер на основе Firefox с упором на приватность и производительность.",
+        "link": "https://zen-browser.app/",
+        "winget": "Zen-Team.Zen-Browser",
+        "foss": true
+    },
+    "Zed": {
+        "category": "Разработка",
+        "choco": "zed",
+        "content": "Zed",
+        "description": "Zed — современный высокопроизводительный редактор кода, изначально созданный для скорости и совместной работы.",
+        "link": "https://zed.dev/",
+        "winget": "ZedIndustries.Zed",
+        "foss": true
+    },
+    "zotero": {
+        "category": "Документы",
+        "choco": "zotero",
+        "content": "Zotero",
+        "description": "Zotero — бесплатный простой инструмент для сбора, организации, цитирования и обмена материалами исследований.",
+        "link": "https://www.zotero.org/",
+        "winget": "DigitalScholar.Zotero",
+        "foss": true
+    },
+    "deskflow": {
+        "category": "Утилиты",
+        "choco": "deskflow",
+        "content": "Deskflow",
+        "description": "Deskflow — бесплатное программное решение KVM с открытым исходным кодом, позволяющее использовать одну клавиатуру и мышь на нескольких компьютерах.",
+        "link": "https://github.com/deskflow/deskflow",
+        "winget": "Deskflow.Deskflow",
+        "foss": true
+    },
+    "Ruby": {
+        "category": "Разработка",
+        "choco": "ruby",
+        "winget": "RubyInstallerTeam.Ruby.4.0",
+        "description": "Среда выполнения Ruby с установкой MSYS2.",
+        "content": "Ruby",
+        "link": "https://rubyinstaller.org/",
+        "foss": true
+    },
+    "Lua": {
+        "category": "Разработка",
+        "choco": "lua",
+        "winget": "rjpcomputing.luaforwindows",
+        "description": "«Батарейки в комплекте» — среда для языка сценариев Lua в Windows.",
+        "content": "Lua",
+        "link": "https://github.com/rjpcomputing/luaforwindows",
+        "foss": true
+    },
+    "CloudflareWARP": {
+        "category": "Утилиты",
+        "choco": "warp",
+        "winget": "Cloudflare.Warp",
+        "description": "WARP — условно-бесплатный VPN-сервис от Cloudflare. Включает использование DNS Cloudflare.",
+        "content": "Cloudflare WARP",
+        "link": "https://one.one.one.one",
+        "foss": false
+    }
+}

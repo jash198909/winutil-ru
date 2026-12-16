@@ -40,6 +40,11 @@ function Step-WinUtilJob {
         [switch]$Hide
     )
 
+    # Static status texts are localized here; callers interpolate dynamic values with templates
+    if (-not [string]::IsNullOrEmpty($Status)) {
+        $Status = Get-WinUtilLocalizedString $Status
+    }
+
     # With no window every update is thrown away, and a window closed over running work counts
     # as none: its dispatcher accepts posts and discards them. The console is what is left.
     if (-not (Test-WinUtilUIAlive)) {

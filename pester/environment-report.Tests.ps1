@@ -4,6 +4,7 @@
 
 BeforeAll {
     $script:repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+    . (Join-Path $script:repoRoot "functions\private\WinUtilLocalization.ps1")
     . (Join-Path $script:repoRoot "functions\private\Write-WinUtilLog.ps1")
     . (Join-Path $script:repoRoot "functions\private\Get-WinUtilToggleStatus.ps1")
     . (Join-Path $script:repoRoot "functions\private\Invoke-WinUtilCurrentSystem.ps1")

@@ -25,7 +25,7 @@ function Invoke-WPFAppxRemoval {
             $key = $Selected[$index]
             $app = $Apps[$key]
             $position = $index + 1
-            Step-WinUtilJob -Status "Removing $($app.Content) ($position/$total)" -Percent ([int](($index / $total) * 90))
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Removing {0} ({1}/{2})" -Arguments $app.Content, $position, $total) -Percent ([int](($index / $total) * 90))
 
             if ($key -eq "WPFAppxMicrosoft_XboxGamingOverlay") {
                 # Making sure Game Bar isn't running
@@ -53,7 +53,7 @@ function Invoke-WPFAppxRemoval {
                 Get-Package -Name "Microsoft Teams*" -ErrorAction SilentlyContinue | Uninstall-Package -Force
             }
 
-            Step-WinUtilJob -Status "Removed $($app.Content) ($position/$total)" -Percent ([int](($position / $total) * 90))
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Removed {0} ({1}/{2})" -Arguments $app.Content, $position, $total) -Percent ([int](($position / $total) * 90))
         }
 
         if ($packageList.Count -gt 0) {
