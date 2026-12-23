@@ -2165,6 +2165,44 @@
         "content": "Cloudflare WARP",
         "link": "https://one.one.one.one",
         "foss": false
+    },
+    "argus": {
+        "category": "Utilities",
+        "choco": "na",
+        "content": "Argus",
+        "description": "Argus is a fast, modern Windows task manager with detailed processes, performance, history, network and hardware monitoring.",
+        "link": "https://github.com/Ray-lea/Argus",
+        "winget": "na",
+        "foss": true,
+        "github": {
+            "repo": "Ray-lea/Argus",
+            "asset": "Argus_*_x64-setup.exe",
+            "type": "installer",
+            "checksumAsset": "SHA256SUMS.txt",
+            "installArgs": [
+                "/S"
+            ],
+            "uninstallKey": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus",
+            "uninstallArgs": [
+                "/S"
+            ]
+        }
+    },
+    "k2fpsmonitor": {
+        "category": "Utilities",
+        "choco": "na",
+        "content": "K2 FPS System Monitor",
+        "description": "K2 FPS System Monitor is a lightweight Windows overlay for monitoring FPS, GPU, CPU and RAM with an English/Russian interface and a click-through mode.",
+        "link": "https://github.com/jash198909/K2-FPS-System-Monitor",
+        "winget": "na",
+        "foss": true,
+        "github": {
+            "repo": "jash198909/K2-FPS-System-Monitor",
+            "asset": "K2-FPS-System-Monitor-*-portable.zip",
+            "type": "portableZip",
+            "folder": "K2 FPS System Monitor",
+            "executable": "K2.exe",
+            "processName": "K2"
+        }
     }
 }
-

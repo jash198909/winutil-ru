@@ -28,9 +28,10 @@ function Invoke-WPFInstall {
         $packagesSorted = Get-WinUtilSelectedPackages -PackageList $PackagesToInstall -Preference $ManagerPreference
         $packagesWinget = $packagesSorted['Winget']
         $packagesChoco = $packagesSorted['Choco']
-        $totalPackages = @($packagesWinget).Count + @($packagesChoco).Count
+        $directPackages = @($PackagesToInstall | Where-Object { $_.github })
+        $totalPackages = @($packagesWinget).Count + @($packagesChoco).Count + $directPackages.Count
         $completedPackages = 0
-        Write-WinUtilLog -Component "Install" -Message "Install package manager split: winget=$(@($packagesWinget).Count), choco=$(@($packagesChoco).Count)"
+        Write-WinUtilLog -Component "Install" -Message "Install package manager split: winget=$(@($packagesWinget).Count), choco=$(@($packagesChoco).Count), github=$($directPackages.Count)"
 
         $results = @()
 
@@ -60,6 +61,17 @@ function Invoke-WPFInstall {
             }
             $completedPackages += @($packagesChoco).Count
             Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Installed Chocolatey packages ({0}/{1})" -Arguments $completedPackages, $totalPackages) -Percent ([int](($completedPackages / $totalPackages) * 100))
+        }
+
+        foreach ($app in $directPackages) {
+            $position = $completedPackages + 1
+            $appName = if ($app.content) { [string]$app.content } else { [string]$app.github.repo }
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Installing {0} ({1}/{2})" -Arguments $appName, $position, $totalPackages) -Percent ([int](($completedPackages / $totalPackages) * 100))
+            $results += Measure-WinUtilStep -Scope "Install" -Name "github $($app.github.repo)" -ScriptBlock {
+                Install-WinUtilGitHubApp -Package $app -Action Install
+            }
+            $completedPackages++
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Installed {0} ({1}/{2})" -Arguments $appName, $completedPackages, $totalPackages) -Percent ([int](($completedPackages / $totalPackages) * 100))
         }
 
         Complete-WinUtilPackageRun -Action "Install" -Results $results

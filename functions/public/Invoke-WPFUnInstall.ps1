@@ -38,9 +38,10 @@ function Invoke-WPFUnInstall {
         $packagesSorted = Get-WinUtilSelectedPackages -PackageList $PackagesToUninstall -Preference $ManagerPreference -Action Uninstall
         $packagesWinget = $packagesSorted['Winget']
         $packagesChoco = $packagesSorted['Choco']
-        $totalPackages = @($packagesWinget).Count + @($packagesChoco).Count
+        $directPackages = @($PackagesToUninstall | Where-Object { $_.github })
+        $totalPackages = @($packagesWinget).Count + @($packagesChoco).Count + $directPackages.Count
         $completedPackages = 0
-        Write-WinUtilLog -Component "Uninstall" -Message "Uninstall package manager split: winget=$(@($packagesWinget).Count), choco=$(@($packagesChoco).Count)"
+        Write-WinUtilLog -Component "Uninstall" -Message "Uninstall package manager split: winget=$(@($packagesWinget).Count), choco=$(@($packagesChoco).Count), github=$($directPackages.Count)"
 
         if ($packagesWinget -contains "Microsoft.Edge") {
             New-Item -Path "$Env:SystemRoot\SystemApps\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\MicrosoftEdge.exe" -Force | Out-Null
@@ -72,6 +73,17 @@ function Invoke-WPFUnInstall {
             }
             $completedPackages += @($packagesChoco).Count
             Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Uninstalled Chocolatey packages ({0}/{1})" -Arguments $completedPackages, $totalPackages) -Percent ([int](($completedPackages / $totalPackages) * 100))
+        }
+
+        foreach ($app in $directPackages) {
+            $position = $completedPackages + 1
+            $appName = if ($app.content) { [string]$app.content } else { [string]$app.github.repo }
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Uninstalling {0} ({1}/{2})" -Arguments $appName, $position, $totalPackages) -Percent ([int](($completedPackages / $totalPackages) * 100))
+            $results += Measure-WinUtilStep -Scope "Uninstall" -Name "github $($app.github.repo)" -ScriptBlock {
+                Install-WinUtilGitHubApp -Package $app -Action Uninstall
+            }
+            $completedPackages++
+            Step-WinUtilJob -Status (Get-WinUtilLocalizedString "Uninstalled {0} ({1}/{2})" -Arguments $appName, $completedPackages, $totalPackages) -Percent ([int](($completedPackages / $totalPackages) * 100))
         }
 
         Complete-WinUtilPackageRun -Action "Uninstall" -Results $results

@@ -15,6 +15,14 @@ Function Invoke-WinUtilCurrentSystem {
         [switch]$BypassToggleStatusCache,
         [switch]$StopOnReadError
     )
+    if ($CheckBox -eq "winget" -or $CheckBox -eq "choco") {
+        foreach ($app in $sync.configs.applicationsHashtable.GetEnumerator()) {
+            if ($app.Value.github -and (Test-WinUtilGitHubAppInstalled -Package $app.Value)) {
+                Write-Output $app.Key
+            }
+        }
+    }
+
     if ($CheckBox -eq "choco") {
         $apps = (choco list | Select-String -Pattern "^\S+").Matches.Value
         foreach ($app in $sync.configs.applicationsHashtable.GetEnumerator()) {
