@@ -36,11 +36,13 @@ cd $env:USERPROFILE\Downloads
 powershell -NoProfile -ExecutionPolicy Bypass -File .\winutil.ps1
 ```
 
-Либо запустите одной командой в PowerShell (при необходимости WinUtil сам запросит права администратора):
+Либо скачайте и запустите одной командой в PowerShell (при необходимости WinUtil сам запросит права администратора):
 
 ```powershell
-irm https://github.com/jash198909/winutil-ru/releases/latest/download/winutil.ps1 | iex
+$p = "$env:TEMP\winutil.ps1"; Invoke-WebRequest "https://github.com/jash198909/winutil-ru/releases/latest/download/winutil.ps1" -OutFile $p -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $p
 ```
+
+> Не используйте `irm ... | iex` в Windows PowerShell 5.1: GitHub отдаёт файл релиза как `application/octet-stream`, и `Invoke-RestMethod` декодирует кириллицу как однобайтовую, из-за чего русский текст превращается в «кракозябры». Загрузка через `-OutFile` сохраняет UTF-8 с BOM без искажений.
 
 Если файл скачан из интернета и Windows его блокирует, перед запуском выполните `Unblock-File .\winutil.ps1`.
 

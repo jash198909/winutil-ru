@@ -169,7 +169,14 @@ if (`$launch.Headless) { `$env:WINUTIL_HEADLESS_CHILD = '1' }
 if (`$launch.ScriptPath) {
     & `$launch.ScriptPath @invokeParameters
 } else {
-    `$remoteScript = [ScriptBlock]::Create((Invoke-RestMethod 'https://github.com/jash198909/winutil-ru/releases/latest/download/winutil.ps1'))
+    `$remoteClient = New-Object System.Net.WebClient
+    `$remoteClient.Encoding = [System.Text.Encoding]::UTF8
+    try {
+        `$remoteText = `$remoteClient.DownloadString('https://github.com/jash198909/winutil-ru/releases/latest/download/winutil.ps1').TrimStart([char]0xFEFF)
+    } finally {
+        `$remoteClient.Dispose()
+    }
+    `$remoteScript = [ScriptBlock]::Create(`$remoteText)
     & `$remoteScript @invokeParameters
 }
 "@
